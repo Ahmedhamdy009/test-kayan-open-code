@@ -37,6 +37,7 @@ import OffersPageView from "@/components/OffersPageView";
 import FaqHubView from "@/components/FaqHubView";
 import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
 import IntroSitesServiceView from "@/components/IntroSitesServiceView";
+import WebDesignEgyptView from "@/components/WebDesignEgyptView";
 
 interface PortfolioDetails {
   sector: string;
@@ -50,7 +51,7 @@ const PORTFOLIO_DETAILS = portfolioDetailsData as Record<string, PortfolioDetail
 
 interface InternalPageProps {
   slugPath: string;
-  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "privacy" | "offers" | "intro-sites" | "preserved-page";
+  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "privacy" | "offers" | "intro-sites" | "web-design-egypt" | "preserved-page";
   title: string;
   matchedService?: ServiceItem;
   wpHtml?: string;
@@ -104,6 +105,7 @@ export default function InternalPageView({
 
   return (
     <>
+      {pageKind !== "web-design-egypt" && (
       <InternalHero
         title={title}
         breadcrumbLabel={
@@ -140,8 +142,10 @@ export default function InternalPageView({
             : undefined
         }
       />
+      )}
 
       {/* Specialized Body per kind */}
+      {pageKind === "web-design-egypt" && <WebDesignEgyptView />}
       {pageKind === "service" && matchedService?.id === "web-design" && <WebDesignServiceView />}
       {pageKind === "service" && matchedService?.id === "ecommerce" && <EcommerceServiceView />}
       {pageKind === "service" && matchedService?.id === "seo" && <SeoServiceView />}
@@ -521,7 +525,17 @@ export default function InternalPageView({
       })()}
 
       {/* Always end with crisp contact section (once per page) */}
-      {pageKind !== "quote" && <ContactSection />}
+      {pageKind !== "quote" && (
+        <ContactSection
+          titleLead={pageKind === "web-design-egypt" ? "جاهز تبدأ موقعك؟" : undefined}
+          titleHighlight={pageKind === "web-design-egypt" ? "" : undefined}
+          intro={
+            pageKind === "web-design-egypt"
+              ? "أرسل لنا نشاطك وما تحتاجه، ونرد عليك بخطة وعرض سعر. لمزيد من المعلومات والاستفسارات يرجى التواصل معنا — نسعد بالرد عليك خلال ساعات العمل الرسمية: السبت – الخميس من 9:00 صباحاً حتى 6:00 مساءً."
+              : undefined
+          }
+        />
+      )}
     </>
   );
 }

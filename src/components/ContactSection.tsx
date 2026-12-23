@@ -20,7 +20,15 @@ const BRANCH_MAPS = [
   "https://www.google.com/maps/search/?api=1&query=11%2F3+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1+%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
 ];
 
-export default function ContactSection() {
+export default function ContactSection({
+  titleLead = "هل لديك فكرة مشروع؟",
+  titleHighlight = "لنحوّلها إلى واقع",
+  intro,
+}: {
+  titleLead?: string;
+  titleHighlight?: string;
+  intro?: string;
+} = {}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -98,11 +106,12 @@ export default function ContactSection() {
                 تواصل معنا الآن
               </span>
               <h2 className="text-3xl sm:text-5xl font-black leading-tight text-white">
-                هل لديك فكرة مشروع؟ <span className="text-[#e11d35]">لنحوّلها إلى واقع</span>
+                {titleLead}{" "}
+                {titleHighlight && <span className="text-[#e11d35]">{titleHighlight}</span>}
               </h2>
               <p className="text-zinc-300 mt-4 leading-relaxed">
-                لمزيد من المعلومات والاستفسارات يرجى التواصل معنا — نسعد بالرد عليك خلال
-                ساعات العمل الرسمية: السبت – الخميس من 9:00 صباحاً حتى 6:00 مساءً.
+                {intro ||
+                  "لمزيد من المعلومات والاستفسارات يرجى التواصل معنا — نسعد بالرد عليك خلال ساعات العمل الرسمية: السبت – الخميس من 9:00 صباحاً حتى 6:00 مساءً."}
               </p>
             </div>
 

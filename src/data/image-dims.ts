@@ -483,6 +483,18 @@ export const IMAGE_DIMS: Record<string, [number, number]> = {
   "/images/wp/web-directory-search-engine-browser--4eea8ab2.webp": [
     740,
     555
+  ],
+  "/images/wp/alalamalfared-985cef92.webp": [
+    1000,
+    625
+  ],
+  "/images/wp/alcoarabia-hero-2fa3b301.webp": [
+    1000,
+    625
+  ],
+  "/images/wp/gglowandgo-hero-4cafd099.webp": [
+    1000,
+    625
   ]
 };
 

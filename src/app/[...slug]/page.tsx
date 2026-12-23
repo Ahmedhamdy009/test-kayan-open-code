@@ -19,6 +19,7 @@ type PageKind =
   | "privacy"
   | "offers"
   | "intro-sites"
+  | "web-design-egypt"
   | "preserved-page";
 
 // Pages removed from the build until real company content is supplied (fake demo team page)
@@ -163,6 +164,10 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
   "مواقع-تعريفية": {
     title: "تصميم مواقع تعريفية",
     pageKind: "intro-sites",
+  },
+  "web-design-company-in-egypt": {
+    title: "شركة تصميم مواقع في مصر",
+    pageKind: "web-design-egypt",
   },
   "سياسة-الخصوصية": {
     title: "سياسة الخصوصية",
