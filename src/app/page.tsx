@@ -41,7 +41,7 @@ function isLightInkLogo(url: string) {
 }
 
 export default function HomePage() {
-  // Compact 3-article strip on homepage: latest articles first (full 142-article archive lives at /المقالات/)
+  // Compact 3-article strip on homepage: latest articles first (full archive lives at /المقالات/)
   type LatestCard = { path: string; title: string; date: string; excerpt: string; image: string };
   const latestPosts = (Object.values(blogCardsData) as LatestCard[])
     .filter((p) => p.date && p.image)
@@ -222,7 +222,7 @@ export default function HomePage() {
               href="/المقالات/"
               className="inline-flex items-center gap-2 text-sm font-extrabold text-[#070708] hover:text-[#e11d35] transition-colors"
             >
-              تصفح كل المقالات ({seoRoutes.posts.length})
+              تصفح كل المقالات ({seoRoutes.posts.filter((p) => p.path !== "التسويق-الالكتروني").length})
               <ArrowLeft className="w-4 h-4" />
             </Link>
           </div>

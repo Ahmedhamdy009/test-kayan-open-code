@@ -21,7 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "فريق-العمل",
     "أعمالنا",
     "التسويق-الالكتروني",
-    "مواقع-تعريفية",
   ]);
 
   const entries: MetadataRoute.Sitemap = [

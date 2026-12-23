@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
     images: [
       {
-        url: `${getSiteOrigin()}/images/projects/snoodhotels.webp`,
+        url: "/images/projects/snoodhotels.webp",
         width: 1280,
         height: 584,
         alt: "كيان ميديا — تصميم مواقع ومتاجر إلكترونية وسيو منذ 2008",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
     description:
       "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
-    images: [`${getSiteOrigin()}/images/projects/snoodhotels.webp`],
+    images: ["/images/projects/snoodhotels.webp"],
   },
   robots: {
     index: true,

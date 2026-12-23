@@ -33,7 +33,11 @@ function formatArabicDate(iso: string): string {
 
 const PAGE_SIZE = 12;
 
+// "التسويق-الالكتروني" is an old duplicate post that 301-redirects to the marketing service page.
+const REDIRECTED_DUPLICATE_POSTS = new Set(["التسويق-الالكتروني"]);
+
 const ALL_POSTS: BlogCard[] = seoRoutes.posts
+  .filter((p) => !REDIRECTED_DUPLICATE_POSTS.has(p.path))
   .map((p) => CARDS[p.path] || { path: p.path, title: p.title, date: "", excerpt: "", image: "" })
   .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
@@ -66,7 +70,7 @@ export default function BlogHubView() {
             </p>
             <h2 className="text-2xl sm:text-3xl font-black text-[#070708] flex items-center gap-2.5">
               <BookOpen className="w-6 h-6 text-[#e11d35]" />
-              جميع المقالات المؤرشفة ({seoRoutes.posts.length})
+              جميع المقالات المؤرشفة ({ALL_POSTS.length})
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 mt-2">
               مرتبة من الأحدث إلى الأقدم

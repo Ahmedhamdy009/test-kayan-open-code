@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import InternalPageView from "@/components/InternalPageView";
 import { KAYAN_SERVICES, KAYAN_BRAND, ServiceItem } from "@/data/kayan-data";
 import { fetchWpEntry } from "@/lib/wp-content";
-import { getSiteOrigin } from "@/lib/site-origin";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 
 type PageKind =
@@ -228,7 +227,7 @@ export async function generateMetadata({
       url: canonicalUrl,
       images: [
         {
-          url: `${getSiteOrigin()}/images/projects/snoodhotels.webp`,
+          url: "/images/projects/snoodhotels.webp",
           width: 1280,
           height: 584,
           alt: route.title,
@@ -239,7 +238,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description: customDesc,
-      images: [`${getSiteOrigin()}/images/projects/snoodhotels.webp`],
+      images: ["/images/projects/snoodhotels.webp"],
     },
   };
 }

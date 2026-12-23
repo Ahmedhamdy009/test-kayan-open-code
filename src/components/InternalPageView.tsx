@@ -14,6 +14,8 @@ import {
   ServiceItem,
 } from "@/data/kayan-data";
 import portfolioMedia from "@/data/portfolio-media.json";
+import portfolioDetailsData from "@/data/portfolio-details.json";
+import { getImgDims } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import InternalHero from "@/components/InternalHero";
 import AboutPageView from "@/components/AboutPageView";
@@ -33,6 +35,16 @@ import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
 import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
+
+interface PortfolioDetails {
+  sector: string;
+  market: string;
+  scope: string;
+  highlight: string;
+  featured?: boolean;
+}
+
+const PORTFOLIO_DETAILS = portfolioDetailsData as Record<string, PortfolioDetails>;
 
 interface InternalPageProps {
   slugPath: string;
@@ -57,6 +69,8 @@ export default function InternalPageView({
   const postSlug = slugPath.split("/").filter(Boolean).pop() || "";
   const postFeaturedImage =
     pageKind === "post" ? POST_FEATURED_IMAGES[postSlug] : undefined;
+  const portfolioDetails =
+    pageKind === "portfolio-item" ? PORTFOLIO_DETAILS[slugPath] : undefined;
   const heroSubtitle = matchedService
     ? matchedService.fullDesc
     : wpExcerpt && wpExcerpt.length > 20
@@ -76,7 +90,8 @@ export default function InternalPageView({
     : pageKind === "contact"
     ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — فريقنا جاهز للرد عليك."
     : pageKind === "portfolio-item"
-    ? "تفاصيل مشروع نفذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث."
+    ? portfolioDetails?.scope ||
+      "تفاصيل مشروع نفذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث."
     : pageKind === "privacy"
     ? "تعرّف على كيفية جمع بياناتك واستخدامها وحمايتها في موقع كيان ميديا، وحقوقك في تعديلها أو حذفها."
     : "محتوى ومعلومات رسمية من كيان ميديا لمساعدتك على اتخاذ القرار الرقمي الأنسب لنشاطك التجاري.";
@@ -300,37 +315,88 @@ export default function InternalPageView({
           <section className="py-16 sm:py-20 bg-white">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
               {mediaItem?.image && (
-                <div className="rounded-2xl overflow-hidden bg-[#070708] p-3 sm:p-4 border border-black/15 shadow-2xl">
-                  <div className="rounded-xl overflow-hidden border border-white/10">
-                    <div className="h-9 px-4 bg-[#15151a] flex items-center justify-between text-xs text-zinc-400">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#e11d35]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                <div className="space-y-3">
+                  <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
+                    <span className="w-8 h-[2px] bg-[#b51226]" />
+                    معاينة المشروع
+                  </p>
+                  <div className="rounded-2xl overflow-hidden bg-[#070708] p-3 sm:p-4 border border-black/15 shadow-2xl">
+                    <div className="rounded-xl overflow-hidden border border-white/10">
+                      <div className="h-9 px-4 bg-[#15151a] flex items-center justify-between text-xs text-zinc-400">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#e11d35]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                        </div>
+                        <span dir="ltr" className="font-mono truncate max-w-[280px]">
+                          {mediaItem.liveUrl || "kayanmedia.com"}
+                        </span>
+                        {mediaItem.liveUrl ? (
+                          <a
+                            href={mediaItem.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-white hover:text-[#e11d35] inline-flex items-center gap-1 font-bold"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            فتح
+                          </a>
+                        ) : (
+                          <span />
+                        )}
                       </div>
-                      <span dir="ltr" className="font-mono truncate max-w-[280px]">
-                        {mediaItem.liveUrl || "kayanmedia.com"}
-                      </span>
-                      {mediaItem.liveUrl ? (
-                        <a
-                          href={mediaItem.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-white hover:text-[#e11d35] inline-flex items-center gap-1 font-bold"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          فتح
-                        </a>
-                      ) : (
-                        <span />
-                      )}
+                      <img
+                        src={mediaItem.image}
+                        alt={`لقطة من موقع ${title}`}
+                        width={getImgDims(mediaItem.image).width}
+                        height={getImgDims(mediaItem.image).height}
+                        loading="eager"
+                        decoding="async"
+                        className="w-full h-auto max-h-[640px] object-contain bg-black"
+                      />
                     </div>
-                    <img
-                      src={mediaItem.image}
-                      alt={title}
-                      className="w-full h-auto max-h-[640px] object-cover object-top bg-black"
-                    />
                   </div>
+                </div>
+              )}
+
+              {pageKind === "portfolio-item" && portfolioDetails && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {portfolioDetails.sector && (
+                      <div className="p-5 rounded-2xl bg-[#f6f6f8] border border-black/10">
+                        <span className="text-xs font-extrabold text-[#b51226]">القطاع</span>
+                        <p className="mt-1 text-base font-extrabold text-[#070708]">
+                          {portfolioDetails.sector}
+                        </p>
+                      </div>
+                    )}
+                    {portfolioDetails.market && (
+                      <div className="p-5 rounded-2xl bg-[#f6f6f8] border border-black/10">
+                        <span className="text-xs font-extrabold text-[#b51226]">السوق</span>
+                        <p className="mt-1 text-base font-extrabold text-[#070708]">
+                          {portfolioDetails.market}
+                        </p>
+                      </div>
+                    )}
+                    {portfolioDetails.scope && (
+                      <div className="p-5 rounded-2xl bg-[#f6f6f8] border border-black/10">
+                        <span className="text-xs font-extrabold text-[#b51226]">نطاق العمل</span>
+                        <p className="mt-1 text-base font-extrabold text-[#070708] leading-snug">
+                          {portfolioDetails.scope}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  {portfolioDetails.highlight && (
+                    <div className="p-6 rounded-2xl bg-[#070708] text-white border border-white/10">
+                      <span className="text-xs font-extrabold text-[#ff8a98]">
+                        أبرز ما يميز المشروع
+                      </span>
+                      <p className="mt-2 text-base sm:text-lg font-extrabold leading-relaxed">
+                        {portfolioDetails.highlight}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 

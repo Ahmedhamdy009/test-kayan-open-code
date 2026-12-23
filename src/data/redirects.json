@@ -1,0 +1,232 @@
+[
+  {
+    "source": "/أعمالنا/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/التسويق-الالكتروني/",
+    "destination": "/التسويق-الالكتروني-2/",
+    "statusCode": 301
+  },
+  {
+    "source": "/عن-كيان-ميديا/",
+    "destination": "/تصميم-مواقع-انترنت/",
+    "statusCode": 301
+  },
+  {
+    "source": "/about-us/",
+    "destination": "/تصميم-مواقع-انترنت/",
+    "statusCode": 301
+  },
+  {
+    "source": "/our-services-2/",
+    "destination": "/خدماتنا/",
+    "statusCode": 301
+  },
+  {
+    "source": "/فريق-العمل/",
+    "destination": "/تصميم-مواقع-انترنت/",
+    "statusCode": 301
+  },
+  {
+    "source": "/introducing-the-new-product/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/no0/",
+    "destination": "/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/grid-5-columns/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/grid-6-columns/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/grid-full-width/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/grid-full-width-no-margins/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/grid-no-margins/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/grid-title-and-description/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/masonry-full-width/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/masonry-no-margins/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-ajax-on-modal/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-ajax-on-page/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-bottom-info-light-box/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-full/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-large/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-left-right-sidebars/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-left-sidebar/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-load-more/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-medium/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أعمالنا/portfolio-pagination/",
+    "destination": "/سابقة-الاعمال/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/blog-timeline-full-width/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/blog-timeline-sidebar-left/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/blog-timeline-sidebar-right/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/grid-no-margins/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/grid-no-margins-full-width/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/grid-sidebar-both/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/grid-sidebar-left/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/grid-sidebar-right/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/large-image-full-width/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/large-image-sidebar-both/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/large-image-sidebar-left/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/large-image-sidebar-right/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/masonry-full-width/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/masonry-no-margins/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/masonry-no-margins-full-width/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/masonry-sidebar-left/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/masonry-sidebar-right/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/medium-image-sidebar-left/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/medium-image-sidebar-right/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  },
+  {
+    "source": "/أفضل-شركات-تصميم-مواقع-انترنت/wide-width-5-columns/",
+    "destination": "/المقالات/",
+    "statusCode": 301
+  }
+]

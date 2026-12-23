@@ -182,6 +182,40 @@ export default function ServicesHubView() {
             </h2>
           </div>
 
+          {/* Quick contact / service shortcuts at the top of the services page */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/أتصل-بنا/"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#070708] hover:bg-[#e11d35] text-white text-sm font-extrabold transition-colors min-h-[44px]"
+            >
+              أرسل طلبك عبر نموذج التواصل
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/طلب-عرض-سعر/"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#e11d35] hover:bg-[#be1227] text-white text-sm font-bold transition-colors min-h-[44px]"
+            >
+              اطلب عرض سعر مخصص
+            </Link>
+            <Link
+              href="/مواقع-تعريفية/"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-black/15 hover:border-[#070708] text-[#070708] text-sm font-bold transition-colors min-h-[44px]"
+            >
+              تصميم موقع تعريفي
+            </Link>
+            <a
+              href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                "مرحباً كيان ميديا، أرغب في الاستفسار عن خدماتكم."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white text-sm font-bold transition-colors min-h-[44px]"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              واتساب مباشر
+            </a>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {KAYAN_SERVICES.map((srv, idx) => {
               const Icon = SERVICE_ICONS[srv.id] || Globe;
