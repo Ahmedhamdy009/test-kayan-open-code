@@ -22,6 +22,11 @@ import ServicesHubView from "@/components/ServicesHubView";
 import WebDesignServiceView from "@/components/WebDesignServiceView";
 import EcommerceServiceView from "@/components/EcommerceServiceView";
 import SeoServiceView from "@/components/SeoServiceView";
+import MobileAppsServiceView from "@/components/MobileAppsServiceView";
+import MarketingServiceView from "@/components/MarketingServiceView";
+import BrandingServiceView from "@/components/BrandingServiceView";
+import ErpCrmServiceView from "@/components/ErpCrmServiceView";
+import HostingServiceView from "@/components/HostingServiceView";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -87,6 +92,16 @@ export default function InternalPageView({
             ? "متاجر إلكترونية سريعة ومتوافقة مع الهاتف، مربوطة ببوابات الدفع وشركات الشحن، ومصممة لرفع معدل إتمام الشراء."
             : matchedService?.id === "seo"
             ? "حلول متكاملة لتحسين ظهور موقعك على محركات البحث وزيادة الزيارات المستهدفة، بمنهجية واضحة وتقارير أداء شفافة."
+            : matchedService?.id === "mobile-apps"
+            ? "نحوّل فكرتك إلى تطبيق جوال عملي ومستقر يشمل واجهة العميل ولوحة الإدارة الكاملة ونظام الإشعارات الفورية والمدفوعات الإلكترونية."
+            : matchedService?.id === "marketing"
+            ? "ندير حملاتك التسويقية على جوجل ومنصات التواصل الاجتماعي بمنهجية قائمة على الأرقام، لتحويل الميزانية إلى مبيعات قابلة للقياس."
+            : matchedService?.id === "branding"
+            ? "نصمم هوية بصرية احترافية متسقة من الشعار والألوان والخطوط حتى دليل الاستخدام الكامل ومطبوعات الشركة وملف التعريف."
+            : matchedService?.id === "erp-crm"
+            ? "أنظمة تشغيل داخلية للشركات والمؤسسات تربط المبيعات والمحاسبة والموارد البشرية وخدمة العملاء في منصة واحدة واضحة."
+            : matchedService?.id === "hosting-support"
+            ? "نحافظ على عمل موقعك أو متجرك بأعلى كفاءة وأمان على مدار الساعة، مع نسخ احتياطي دوري وتحديثات أمنية ودعم فني متواصل."
             : heroSubtitle
         }
         whatsappContext={title}
@@ -102,12 +117,24 @@ export default function InternalPageView({
       {pageKind === "service" && matchedService?.id === "web-design" && <WebDesignServiceView />}
       {pageKind === "service" && matchedService?.id === "ecommerce" && <EcommerceServiceView />}
       {pageKind === "service" && matchedService?.id === "seo" && <SeoServiceView />}
+      {pageKind === "service" && matchedService?.id === "mobile-apps" && <MobileAppsServiceView />}
+      {pageKind === "service" && matchedService?.id === "marketing" && <MarketingServiceView />}
+      {pageKind === "service" && matchedService?.id === "branding" && <BrandingServiceView />}
+      {pageKind === "service" && matchedService?.id === "erp-crm" && <ErpCrmServiceView />}
+      {pageKind === "service" && matchedService?.id === "hosting-support" && <HostingServiceView />}
 
       {pageKind === "service" &&
         matchedService &&
-        matchedService.id !== "web-design" &&
-        matchedService.id !== "ecommerce" &&
-        matchedService.id !== "seo" && (
+        ![
+          "web-design",
+          "ecommerce",
+          "seo",
+          "mobile-apps",
+          "marketing",
+          "branding",
+          "erp-crm",
+          "hosting-support",
+        ].includes(matchedService.id) && (
         <section className="py-16 sm:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-7 space-y-6">
