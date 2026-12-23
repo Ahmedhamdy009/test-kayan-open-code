@@ -28,7 +28,16 @@ interface RouteMeta {
   title: string;
   pageKind: PageKind;
   matchedService?: ServiceItem;
+  blogPage?: number;
 }
+
+const BLOG_PAGE_SIZE = 12;
+const BLOG_TOTAL_PAGES = Math.max(
+  1,
+  Math.ceil(
+    seoRoutes.posts.filter((p) => p.path !== "التسويق-الالكتروني").length / BLOG_PAGE_SIZE
+  )
+);
 
 function safeDecode(seg: string): string {
   try {
@@ -167,6 +176,18 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
 
 function resolveRoute(slugPath: string): RouteMeta | null {
   if (REMOVED_PAGES.has(slugPath)) return null;
+
+  const blogPageMatch = slugPath.match(/^أفضل-شركات-تصميم-مواقع-انترنت\/page\/(\d+)$/);
+  if (blogPageMatch) {
+    const page = Number(blogPageMatch[1]);
+    if (!Number.isInteger(page) || page < 2 || page > BLOG_TOTAL_PAGES) return null;
+    return {
+      title: `أفضل شركات تصميم مواقع انترنت — صفحة ${page}`,
+      pageKind: "blog-hub",
+      blogPage: page,
+    };
+  }
+
   if (CORE_ROUTE_MAP[slugPath]) return CORE_ROUTE_MAP[slugPath];
 
   const foundPage = seoRoutes.pages.find((p) => p.path === slugPath);
@@ -220,6 +241,8 @@ export async function generateMetadata({
       ? "عروض كيان ميديا الحقيقية: تصميم مواقع، متاجر إلكترونية، سيو، هويات بصرية، تطبيقات موبايل، أنظمة ERP/CRM، واستضافة ودعم فني — بمواصفات موثقة وبدون أسعار أو خصومات غير معتمدة."
       : route.pageKind === "intro-sites"
       ? "تصميم مواقع تعريفية احترافية للشركات والمؤسسات في مصر والسعودية: تصميم متجاوب وسريع، لوحة تحكم مرنة، تهيئة لمحركات البحث، ودعم فني بعد التسليم — كيان ميديا منذ 2008."
+      : route.pageKind === "blog-hub" && route.blogPage
+      ? `صفحة ${route.blogPage} من ${BLOG_TOTAL_PAGES} من مقالات كيان ميديا في تصميم المواقع والسيو والتسويق الإلكتروني — أحدث المقالات مرتبة من الأحدث إلى الأقدم.`
       : slugPath === "web-design-company-in-egypt"
       ? "شركة كيان ميديا لتصميم المواقع في مصر والسعودية منذ 2008: نصمم ونبرمج مواقع سريعة ومتجاوبة ومهيأة لمحركات البحث تناسب نشاطك، مع عرض سعر مخصص لمشروعك."
       : route.matchedService?.shortDesc ||
@@ -283,6 +306,7 @@ export default async function DynamicSlugPage({
       wpHtml={wpEntry?.html}
       wpExcerpt={wpEntry?.excerpt}
       wpWordCount={wpEntry?.wordCount}
+      blogPage={route.blogPage}
     />
   );
 }

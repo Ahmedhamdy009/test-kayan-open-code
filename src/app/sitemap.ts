@@ -36,6 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "التسويق-الالكتروني",
   ]);
 
+  const listedPosts = seoRoutes.posts.filter(
+    (p) =>
+      !REDIRECTED_DUPLICATE_PAGES.has(p.path) &&
+      !REDIRECT_SOURCES.has(normalizeRedirectPath(p.path))
+  );
+  const blogTotalPages = Math.max(1, Math.ceil(listedPosts.length / 12));
+
   const entries: MetadataRoute.Sitemap = [
     {
       url: `${base}/`,
@@ -69,13 +76,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "monthly" as const,
         priority: 0.7,
       })),
-    ...seoRoutes.posts
-      .filter(
-        (p) =>
-          !REDIRECTED_DUPLICATE_PAGES.has(p.path) &&
-          !REDIRECT_SOURCES.has(normalizeRedirectPath(p.path))
-      )
-      .map((p) => ({
+    ...Array.from({ length: Math.max(0, blogTotalPages - 1) }, (_, i) => ({
+      url: `${base}/${["أفضل-شركات-تصميم-مواقع-انترنت", "page", String(i + 2)]
+        .map(encodeURIComponent)
+        .join("/")}/`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
+    ...listedPosts.map((p) => ({
       url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
       lastModified: now,
       changeFrequency: "monthly" as const,

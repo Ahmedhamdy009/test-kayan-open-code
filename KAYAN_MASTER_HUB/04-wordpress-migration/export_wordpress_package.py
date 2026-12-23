@@ -159,10 +159,15 @@ for x in seo["portfolio"]:
     if is_redirected(x["path"]):
         continue
     urls.append(f"{base}/" + "/".join(quote(seg, safe="") for seg in x["path"].split("/")) + "/")
-for x in seo["posts"]:
-    if x["path"] in SITEMAP_EXCLUDED or is_redirected(x["path"]):
-        continue
+listed_posts = [
+    x for x in seo["posts"]
+    if x["path"] not in SITEMAP_EXCLUDED and not is_redirected(x["path"])
+]
+for x in listed_posts:
     urls.append(f"{base}/" + "/".join(quote(seg, safe="") for seg in x["path"].split("/")) + "/")
+blog_total_pages = max(1, -(-len(listed_posts) // 12))
+for page_no in range(2, blog_total_pages + 1):
+    urls.append(f"{base}/" + "/".join(quote(seg, safe="") for seg in ["أفضل-شركات-تصميم-مواقع-انترنت", "page", str(page_no)]) + "/")
 seen = set(); sitemap = []
 for u in urls:
     if u not in seen:

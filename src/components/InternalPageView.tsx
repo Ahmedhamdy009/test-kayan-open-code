@@ -56,6 +56,7 @@ interface InternalPageProps {
   wpHtml?: string;
   wpExcerpt?: string;
   wpWordCount?: number;
+  blogPage?: number;
 }
 
 export default function InternalPageView({
@@ -66,6 +67,7 @@ export default function InternalPageView({
   wpHtml,
   wpExcerpt,
   wpWordCount,
+  blogPage,
 }: InternalPageProps) {
   const readingMinutes = wpWordCount ? Math.max(1, Math.round(wpWordCount / 220)) : 0;
   const postSlug = slugPath.split("/").filter(Boolean).pop() || "";
@@ -296,7 +298,7 @@ export default function InternalPageView({
         </>
       )}
 
-      {pageKind === "blog-hub" && <BlogHubView />}
+      {pageKind === "blog-hub" && <BlogHubView page={blogPage || 1} />}
 
       {pageKind === "privacy" && <PrivacyPolicyView />}
 
