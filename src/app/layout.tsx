@@ -21,14 +21,27 @@ const cairo = Cairo({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "https://kayanmedia.com");
+function resolveSiteUrl(): string {
+  const clean = (value: string) =>
+    value.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+
+  // Vercel exposes the stable production domain of the project here (e.g.
+  // kayan-media-test.vercel.app on preview, or the custom domain in production),
+  // unlike VERCEL_URL which is deployment-specific.
+  const projectProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (projectProduction) return `https://${clean(projectProduction)}`;
+
+  const deploymentUrl = process.env.VERCEL_URL?.trim();
+  if (deploymentUrl) return `https://${clean(deploymentUrl)}`;
+
+  return KAYAN_BRAND.domain;
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(resolveSiteUrl()),
   title: {
     default: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
     template: "%s | كيان ميديا",
