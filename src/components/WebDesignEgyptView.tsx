@@ -10,7 +10,6 @@ import {
   LayoutTemplate,
   LifeBuoy,
   MessageCircle,
-  Phone,
   Search,
   Server,
   ShieldCheck,
@@ -120,7 +119,7 @@ const PROJECTS = [
     title: "Glow & Go",
     image: "/images/wp/gglowandgo-hero-4cafd099.webp",
     alt: "تصميم موقع gg جلو اند جو",
-    href: null,
+    href: "/سابقة-الاعمال/",
   },
 ];
 
@@ -517,24 +516,10 @@ export default function WebDesignEgyptView() {
                   <WhatsAppIcon className="w-4 h-4" />
                   تواصل واتساب
                 </a>
-                <a
-                  href={`tel:${KAYAN_BRAND.phone}`}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-white text-sm font-bold transition-colors min-h-[48px]"
-                >
-                  <Phone className="w-4 h-4 text-[#ff6b7d]" />
-                  اتصال: <span dir="ltr">{KAYAN_BRAND.phone}</span>
-                </a>
-                <Link
-                  href="/سابقة-الاعمال/"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/90 hover:bg-white text-[#070708] text-sm font-extrabold transition-colors min-h-[48px]"
-                >
-                  شاهد أعمالنا
-                  <ArrowLeft className="w-4 h-4" />
-                </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
+            <div className="lg:col-span-5">
               <div className="rounded-2xl p-1.5 bg-gradient-to-br from-white/20 via-white/5 to-[#e11d35]/25 shadow-[0_28px_75px_-20px_rgba(0,0,0,0.95)]">
                 <div className="rounded-[14px] overflow-hidden bg-[#121218] border border-white/10">
                   <div className="h-9 px-4 bg-[#181820] border-b border-white/10 flex items-center justify-between gap-3">
@@ -560,21 +545,6 @@ export default function WebDesignEgyptView() {
                     className="w-full h-auto object-contain bg-[#0b0b0f]"
                   />
                 </div>
-              </div>
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-5 space-y-2.5">
-                <p className="text-base font-black text-white">اطلب عرض سعر لمشروعك</p>
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  أرسل لنا نوع الموقع الذي تريده وما يقدمه نشاطك، وسنرد عليك بخطة وعرض سعر.
-                </p>
-                <a
-                  href={WA_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-300 hover:text-emerald-200 transition-colors min-h-[40px]"
-                >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  تواصل واتساب: {KAYAN_BRAND.phone}
-                </a>
               </div>
             </div>
           </div>
@@ -1047,19 +1017,18 @@ export default function WebDesignEgyptView() {
       {/* 14. Pricing factors */}
       <section className="py-14 sm:py-20 bg-white border-b border-black/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
-              <span className="w-8 h-[2px] bg-[#b51226]" />
-              التكلفة بشفافية
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
-              أسعار تصميم المواقع في مصر
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-700 leading-[1.95]">
-              لا يوجد سعر واحد يناسب كل المواقع.
-              <br />
-              لكل نشاط احتياجاته، وحجم العمل هو ما يحدد السعر.
-              <br />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end">
+            <div className="lg:col-span-6 space-y-3">
+              <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
+                <span className="w-8 h-[2px] bg-[#b51226]" />
+                التكلفة بشفافية
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
+                أسعار تصميم المواقع في مصر
+              </h2>
+            </div>
+            <p className="lg:col-span-6 text-sm sm:text-base text-zinc-700 leading-[1.95] lg:pb-1">
+              لا يوجد سعر واحد يناسب كل المواقع. لكل نشاط احتياجاته، وحجم العمل هو ما يحدد السعر.
               نبدأ بفهم نشاطك وحجم موقعك والوظائف التي تحتاجها، ثم يصلك عرض سعر مكتوب وواضح قبل أن
               يبدأ العمل.
             </p>
