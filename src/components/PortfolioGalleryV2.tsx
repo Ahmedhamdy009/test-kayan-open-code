@@ -998,7 +998,7 @@ export default function PortfolioGalleryV2() {
                       </span>
                       <span className="hidden sm:inline-flex items-center gap-1.5">
                         <Smartphone className="w-3.5 h-3.5 text-[#e11d35]" />
-                        متجاوب 100%
+                        متجاوب
                       </span>
                     </div>
                     <span className="text-[10px] font-bold text-zinc-400">

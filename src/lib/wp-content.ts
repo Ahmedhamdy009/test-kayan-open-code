@@ -112,7 +112,10 @@ export async function fetchWpEntry(
     };
   }
 
-  // 2. Fallback to live WordPress REST API only when a slug isn't cached in the local snapshot
+  // 2. Optional live WordPress fallback — disabled by default so the build is 100% self-contained
+  //    and never depends on the old site being online.
+  if (process.env.WP_LIVE_FALLBACK !== "1") return null;
+
   const encodedSlug = encodeURIComponent(lastSeg);
   const url = `${WP_API_BASE}/${endpoint}?slug=${encodedSlug}&_fields=title,excerpt,content,link`;
 

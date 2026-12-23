@@ -131,7 +131,7 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     pageKind: "portfolio-hub",
   },
   "أفضل-شركات-تصميم-مواقع-انترنت": {
-    title: "مقالات هامة — المكتبة المعرفية",
+    title: "أفضل شركات تصميم مواقع انترنت",
     pageKind: "blog-hub",
   },
   "المقالات": {

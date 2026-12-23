@@ -28,6 +28,7 @@ import ErpCrmServiceView from "@/components/ErpCrmServiceView";
 import HostingServiceView from "@/components/HostingServiceView";
 import BlogHubView from "@/components/BlogHubView";
 import PrivacyPolicyView from "@/components/PrivacyPolicyView";
+import { POST_FEATURED_IMAGES } from "@/data/post-featured-images";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -53,6 +54,9 @@ export default function InternalPageView({
   wpWordCount,
 }: InternalPageProps) {
   const readingMinutes = wpWordCount ? Math.max(1, Math.round(wpWordCount / 220)) : 0;
+  const postSlug = slugPath.split("/").filter(Boolean).pop() || "";
+  const postFeaturedImage =
+    pageKind === "post" ? POST_FEATURED_IMAGES[postSlug] : undefined;
   const heroSubtitle = matchedService
     ? matchedService.fullDesc
     : wpExcerpt && wpExcerpt.length > 20
@@ -328,6 +332,19 @@ export default function InternalPageView({
                     />
                   </div>
                 </div>
+              )}
+
+              {postFeaturedImage && (
+                <figure className="rounded-2xl overflow-hidden border border-black/10 bg-white shadow-sm">
+                  <img
+                    src={postFeaturedImage.src}
+                    width={postFeaturedImage.width}
+                    height={postFeaturedImage.height}
+                    alt={postFeaturedImage.alt}
+                    fetchPriority="high"
+                    className="w-full h-auto object-contain"
+                  />
+                </figure>
               )}
 
               {wpHtml ? (

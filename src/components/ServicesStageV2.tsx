@@ -30,55 +30,11 @@ const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>>
   "hosting-support": ShieldCheck,
 };
 
-const SERVICE_METRICS: Record<string, { label: string; score: string; pct: number }[]> = {
-  "web-design": [
-    { label: "مؤشر السرعة والأداء", score: "98%", pct: 98 },
-    { label: "جاهزية السيو التقني", score: "100%", pct: 100 },
-    { label: "توافق شاشات الجوال", score: "99%", pct: 99 },
-  ],
-  ecommerce: [
-    { label: "سهولة إتمام الشراء", score: "96%", pct: 96 },
-    { label: "تكامل بوابات الدفع والشحن", score: "100%", pct: 100 },
-    { label: "حماية المعاملات والبيانات", score: "99%", pct: 99 },
-  ],
-  seo: [
-    { label: "تغطية الكلمات ذات نية الشراء", score: "95%", pct: 95 },
-    { label: "سلامة الأرشفة والبيانات المنظمة", score: "100%", pct: 100 },
-    { label: "نمو الزيارات العضوية المستهدفة", score: "92%", pct: 92 },
-  ],
-  "mobile-apps": [
-    { label: "استقرار الأداء iOS & Android", score: "98%", pct: 98 },
-    { label: "تجربة المستخدم وسرعة التصفح", score: "97%", pct: 97 },
-    { label: "تكامل لوحة الإدارة والإشعارات", score: "100%", pct: 100 },
-  ],
-  marketing: [
-    { label: "دقة الاستهداف الجغرافي", score: "96%", pct: 96 },
-    { label: "تحسين صفحات الهبوط للتحويل", score: "94%", pct: 94 },
-    { label: "شفافية تقارير العائد", score: "100%", pct: 100 },
-  ],
-  branding: [
-    { label: "تفرّد الشعار والهوية البصرية", score: "100%", pct: 100 },
-    { label: "اتساق التطبيقات الرقمية والمطبوعة", score: "98%", pct: 98 },
-    { label: "قابلية التوسع مع نمو الشركة", score: "97%", pct: 97 },
-  ],
-  "erp-crm": [
-    { label: "تكامل المبيعات والمخزون والفواتير", score: "100%", pct: 100 },
-    { label: "سرعة استخراج التقارير التنفيذية", score: "96%", pct: 96 },
-    { label: "أمان الصلاحيات وبيانات العملاء", score: "99%", pct: 99 },
-  ],
-  "hosting-support": [
-    { label: "نسبة استقرار التشغيل Uptime", score: "99.9%", pct: 99 },
-    { label: "نسخ احتياطي وحماية مستمرة", score: "100%", pct: 100 },
-    { label: "سرعة استجابة فريق الدعم", score: "97%", pct: 97 },
-  ],
-};
-
 export default function ServicesStageV2() {
   const [selectedId, setSelectedId] = useState(KAYAN_SERVICES[0].id);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const current = KAYAN_SERVICES.find((s) => s.id === selectedId) || KAYAN_SERVICES[0];
   const Icon = SERVICE_ICONS[current.id] || Globe;
-  const metrics = SERVICE_METRICS[current.id] || SERVICE_METRICS["web-design"];
 
   const handleSelectService = (id: string) => {
     setSelectedId(id);
@@ -215,28 +171,6 @@ export default function ServicesStageV2() {
                         >
                           <CheckCircle2 className="w-4 h-4 text-[#e11d35] shrink-0 mt-0.5" />
                           <span>{f}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Visual KPI Progress Bars */}
-                    <div className="mt-7 space-y-3.5 pt-6 border-t border-white/10">
-                      {metrics.map((m) => (
-                        <div key={m.label}>
-                          <div className="flex items-center justify-between text-xs mb-1.5">
-                            <span className="text-zinc-400 font-semibold">{m.label}</span>
-                            <span className="text-white font-mono font-bold" dir="ltr">
-                              {m.score}
-                            </span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${m.pct}%` }}
-                              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                              className="h-full rounded-full bg-gradient-to-l from-[#e11d35] to-[#ff4d63]"
-                            />
-                          </div>
                         </div>
                       ))}
                     </div>
