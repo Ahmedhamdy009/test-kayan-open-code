@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingDock from "@/components/FloatingDock";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { getSiteOrigin } from "@/lib/site-origin";
 
 const ibmArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
@@ -22,7 +23,7 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(KAYAN_BRAND.domain),
+  metadataBase: new URL(getSiteOrigin()),
   title: {
     default: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
     template: "%s | كيان ميديا",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
       "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
     images: [
       {
-        url: "/images/projects/snoodhotels.webp",
+        url: `${getSiteOrigin()}/images/projects/snoodhotels.webp`,
         width: 1280,
         height: 584,
         alt: "كيان ميديا — تصميم مواقع ومتاجر إلكترونية وسيو منذ 2008",
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     title: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
     description:
       "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
-    images: ["/images/projects/snoodhotels.webp"],
+    images: [`${getSiteOrigin()}/images/projects/snoodhotels.webp`],
   },
   robots: {
     index: true,

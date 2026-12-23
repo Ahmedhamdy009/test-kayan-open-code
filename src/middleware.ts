@@ -79,6 +79,21 @@ export function middleware(req: NextRequest) {
       target.pathname = "/";
       return NextResponse.redirect(target, 301);
     }
+    if (segments[0] === "أعمالنا") {
+      const target = req.nextUrl.clone();
+      target.pathname = "/سابقة-الاعمال/";
+      return NextResponse.redirect(target, 301);
+    }
+    if (segments[0] === "التسويق-الالكتروني") {
+      const target = req.nextUrl.clone();
+      target.pathname = "/التسويق-الالكتروني-2/";
+      return NextResponse.redirect(target, 301);
+    }
+    if (segments[0] === "مواقع-تعريفية") {
+      const target = req.nextUrl.clone();
+      target.pathname = "/تصميم-مواقع-أنترنت/";
+      return NextResponse.redirect(target, 301);
+    }
   }
 
   if (segments.length === 2) {

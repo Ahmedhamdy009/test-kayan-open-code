@@ -9,6 +9,7 @@ import {
   Target,
 } from "lucide-react";
 import {
+  KAYAN_PROJECT_COUNT,
   KAYAN_STATS,
   PARTNER_LOGOS,
   TESTIMONIALS,
@@ -75,7 +76,7 @@ const RELATED_LINKS = [
   { label: "استعرض جميع الخدمات", href: "/خدماتنا/", note: "قدراتنا الكاملة تحت سقف واحد" },
   { label: "تصميم وتطوير المواقع", href: "/تصميم-مواقع-أنترنت/", note: "مواقع مؤسسية وتعريفية سريعة" },
   { label: "تحسين محركات البحث (SEO)", href: "/تحسين-محركات-البحث-seo/", note: "تهيئة تقنية وتصدر نتائج البحث" },
-  { label: "تصفح سابقة الأعمال", href: "/سابقة-الاعمال/", note: "56 مشروعاً حقيقياً بروابط مباشرة" },
+  { label: "تصفح سابقة الأعمال", href: "/سابقة-الاعمال/", note: `${KAYAN_PROJECT_COUNT} مشروعاً حقيقياً بروابط مباشرة` },
 ];
 
 export default function AboutPageView() {

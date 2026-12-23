@@ -70,6 +70,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/أعمالنا/",
+        destination: "/سابقة-الاعمال/",
+        statusCode: 301,
+      },
+      {
+        source: "/التسويق-الالكتروني/",
+        destination: "/التسويق-الالكتروني-2/",
+        statusCode: 301,
+      },
+      {
+        source: "/مواقع-تعريفية/",
+        destination: "/تصميم-مواقع-أنترنت/",
+        statusCode: 301,
+      },
+      {
         source: "/introducing-the-new-product/",
         destination: "/المقالات/",
         permanent: true,

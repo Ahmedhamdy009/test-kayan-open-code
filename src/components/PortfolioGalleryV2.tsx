@@ -24,7 +24,7 @@ import {
   Zap,
   ShieldCheck,
 } from "lucide-react";
-import { KAYAN_BRAND } from "@/data/kayan-data";
+import { KAYAN_BRAND, KAYAN_PROJECT_COUNT } from "@/data/kayan-data";
 import { getImgDims, getSrcSet } from "@/data/image-dims";
 
 export interface CuratedProject {
@@ -900,8 +900,8 @@ export default function PortfolioGalleryV2() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 shrink-0">
             {[
-              { v: `${SHOWCASE_PROJECTS.length}`, l: "مشروعاً مختاراً بالصور" },
-              { v: "58", l: "صفحة أعمال مؤرشفة" },
+              { v: `${KAYAN_PROJECT_COUNT}`, l: "مشروعاً في أرشيف سابقة الأعمال" },
+              { v: `${CATEGORIES.length - 1}`, l: "قطاعات مختلفة" },
               { v: "3 أسواق", l: "مصر • السعودية • دولي" },
               { v: "مباشر", l: "روابط مواقع حقيقية" },
             ].map((st) => (
@@ -1246,13 +1246,6 @@ export default function PortfolioGalleryV2() {
                   }`}
                 >
                   <span>{cat}</span>
-                  <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
-                      isActive ? "bg-black/25 text-white" : "bg-white/10 text-zinc-400"
-                    }`}
-                  >
-                    {categoryCounts[cat] || 0}
-                  </span>
                 </button>
               );
             })}
@@ -1262,8 +1255,8 @@ export default function PortfolioGalleryV2() {
         {/* Result counter */}
         <div className="flex items-center justify-between text-xs text-zinc-400 mb-6">
           <span>
-            عرض <strong className="text-white">{displayed.length}</strong> من أصل{" "}
-            <strong className="text-white">{filtered.length}</strong> مشروع حقيقي
+            عرض <strong className="text-white">{displayed.length}</strong> مشروعاً حقيقياً من
+            المشاريع المختارة بالصور
           </span>
           {(query || category !== "الكل" || market !== "الكل") && (
             <button
@@ -1506,7 +1499,7 @@ export default function PortfolioGalleryV2() {
             href="/سابقة-الاعمال/"
             className="px-7 py-4 rounded-xl border border-white/20 hover:border-[#e11d35] hover:bg-[#e11d35]/10 text-white font-bold text-sm inline-flex items-center gap-2 transition-all"
           >
-            فتح أرشيف سابقة الأعمال الكامل (58 رابطاً)
+            فتح أرشيف سابقة الأعمال الكامل ({KAYAN_PROJECT_COUNT} رابطاً)
             <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
           </Link>
         </div>

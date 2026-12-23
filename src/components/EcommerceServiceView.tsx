@@ -11,7 +11,7 @@ import {
   Smartphone,
   Truck,
 } from "lucide-react";
-import { KAYAN_BRAND, PAYMENT_INTEGRATIONS } from "@/data/kayan-data";
+import { KAYAN_BRAND, KAYAN_PROJECT_COUNT, PAYMENT_INTEGRATIONS } from "@/data/kayan-data";
 import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { PaymentLogoMark } from "@/components/PaymentLogos";
@@ -93,7 +93,7 @@ const RELATED_SERVICES = [
   { title: "تصميم وتطوير المواقع", href: "/تصميم-مواقع-أنترنت/", note: "موقع تعريفي أو مؤسسي يعكس هوية عملك" },
   { title: "تحسين محركات البحث (SEO)", href: "/تحسين-محركات-البحث-seo/", note: "ظهور أقوى وزيارات مستهدفة لمتجرك" },
   { title: "الاستضافة والدعم الفني", href: "/استضافة-مواقع-ودعم-فني/", note: "استقرار وحماية ونسخ احتياطي" },
-  { title: "سابقة الأعمال", href: "/سابقة-الاعمال/", note: "استعرض 56 مشروعاً حقيقياً" },
+  { title: "سابقة الأعمال", href: "/سابقة-الاعمال/", note: `استعرض ${KAYAN_PROJECT_COUNT} مشروعاً حقيقياً` },
 ];
 
 export default function EcommerceServiceView() {
@@ -286,7 +286,7 @@ export default function EcommerceServiceView() {
               href="/سابقة-الاعمال/"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-[#ff8a98] min-h-[44px] py-2"
             >
-              <span>تصفح 56 مشروعاً مميزاً</span>
+              <span>تصفح {KAYAN_PROJECT_COUNT} مشروعاً مميزاً</span>
               <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
             </Link>
           </div>

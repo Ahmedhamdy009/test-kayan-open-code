@@ -69,6 +69,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/عروض-تصميم-مواقع-الانترنت/" className="hover:text-white transition-colors">
+                  عروض تصميم المواقع
+                </Link>
+              </li>
+              <li>
                 <Link href="/سابقة-الاعمال/" className="hover:text-white transition-colors">
                   سابقة الأعمال
                 </Link>
@@ -184,6 +189,9 @@ export default function Footer() {
             ))}
             <Link href="/طلب-عرض-سعر/" className="text-[#ff6b7d] font-semibold hover:text-white transition-colors">
               اطلب عرض سعر
+            </Link>
+            <Link href="/سياسة-الخصوصية/" className="hover:text-white transition-colors">
+              سياسة الخصوصية
             </Link>
           </div>
         </div>

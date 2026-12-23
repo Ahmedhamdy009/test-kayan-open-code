@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import InternalPageView from "@/components/InternalPageView";
 import { KAYAN_SERVICES, KAYAN_BRAND, ServiceItem } from "@/data/kayan-data";
 import { fetchWpEntry } from "@/lib/wp-content";
+import { getSiteOrigin } from "@/lib/site-origin";
 import seoRoutes from "@/data/kayan-seo-routes.json";
 
 type PageKind =
@@ -16,7 +17,11 @@ type PageKind =
   | "faq"
   | "quote"
   | "post"
+  | "privacy"
   | "preserved-page";
+
+// Pages removed from the build until real company content is supplied (fake demo team page)
+const REMOVED_PAGES = new Set(["فريق-العمل"]);
 
 interface RouteMeta {
   title: string;
@@ -145,9 +150,14 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     title: "اطلب عرض سعر مخصص لمشروعك",
     pageKind: "quote",
   },
+  "سياسة-الخصوصية": {
+    title: "سياسة الخصوصية",
+    pageKind: "privacy",
+  },
 };
 
 function resolveRoute(slugPath: string): RouteMeta | null {
+  if (REMOVED_PAGES.has(slugPath)) return null;
   if (CORE_ROUTE_MAP[slugPath]) return CORE_ROUTE_MAP[slugPath];
 
   const foundPage = seoRoutes.pages.find((p) => p.path === slugPath);
@@ -195,6 +205,8 @@ export async function generateMetadata({
       ? "تعرّف على كيان ميديا للحلول الرقمية وتصميم المواقع والتطبيقات والسيو منذ 2008. أهدافنا، رسالتنا، شركاء النجاح، آراء العملاء، وفروع القاهرة."
       : route.pageKind === "services-hub"
       ? "استعرض خدمات كيان ميديا الثماني: تصميم المواقع، المتاجر الإلكترونية، السيو، تطبيقات الموبايل، التسويق، الهويات، أنظمة ERP وCRM، والاستضافة والدعم."
+      : route.pageKind === "privacy"
+      ? "سياسة الخصوصية في كيان ميديا: تعرّف على البيانات التي نجمعها وكيفية استخدامها وحمايتها وحقوقك في تعديلها أو حذفها."
       : route.matchedService?.shortDesc ||
         `${route.title} — كيان ميديا لتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`;
 
@@ -216,7 +228,7 @@ export async function generateMetadata({
       url: canonicalUrl,
       images: [
         {
-          url: "/images/projects/snoodhotels.webp",
+          url: `${getSiteOrigin()}/images/projects/snoodhotels.webp`,
           width: 1280,
           height: 584,
           alt: route.title,
@@ -227,7 +239,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description: customDesc,
-      images: ["/images/projects/snoodhotels.webp"],
+      images: [`${getSiteOrigin()}/images/projects/snoodhotels.webp`],
     },
   };
 }

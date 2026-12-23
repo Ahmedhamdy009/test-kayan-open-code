@@ -20,7 +20,7 @@ import {
   ExternalLink,
   Sparkles,
 } from "lucide-react";
-import { KAYAN_BRAND, KAYAN_SERVICES, MAIN_NAV } from "@/data/kayan-data";
+import { KAYAN_BRAND, KAYAN_PROJECT_COUNT, KAYAN_SERVICES, MAIN_NAV } from "@/data/kayan-data";
 import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -327,7 +327,7 @@ export default function Navbar() {
                                 onClick={() => setMegaOpen(false)}
                                 className="flex-1 py-2 rounded-lg bg-white text-[#070708] hover:bg-zinc-200 text-[11px] font-extrabold inline-flex items-center justify-center gap-1"
                               >
-                                56 مشروعاً
+                                {KAYAN_PROJECT_COUNT} مشروعاً
                               </Link>
                             </div>
                             <a

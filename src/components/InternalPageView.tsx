@@ -3,17 +3,16 @@ import {
   ArrowLeft,
   Phone,
   CheckCircle2,
-  BookOpen,
   Briefcase,
   Layers,
   ExternalLink,
+  BookOpen,
 } from "lucide-react";
 import {
   KAYAN_BRAND,
   METHODOLOGY_STEPS,
   ServiceItem,
 } from "@/data/kayan-data";
-import seoRoutes from "@/data/kayan-seo-routes.json";
 import portfolioMedia from "@/data/portfolio-media.json";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import InternalHero from "@/components/InternalHero";
@@ -27,6 +26,8 @@ import MarketingServiceView from "@/components/MarketingServiceView";
 import BrandingServiceView from "@/components/BrandingServiceView";
 import ErpCrmServiceView from "@/components/ErpCrmServiceView";
 import HostingServiceView from "@/components/HostingServiceView";
+import BlogHubView from "@/components/BlogHubView";
+import PrivacyPolicyView from "@/components/PrivacyPolicyView";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -34,7 +35,7 @@ import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
 
 interface InternalPageProps {
   slugPath: string;
-  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "preserved-page";
+  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "privacy" | "preserved-page";
   title: string;
   matchedService?: ServiceItem;
   wpHtml?: string;
@@ -72,6 +73,8 @@ export default function InternalPageView({
     ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — فريقنا جاهز للرد عليك."
     : pageKind === "portfolio-item"
     ? "تفاصيل مشروع نفذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث."
+    : pageKind === "privacy"
+    ? "تعرّف على كيفية جمع بياناتك واستخدامها وحمايتها في موقع كيان ميديا، وحقوقك في تعديلها أو حذفها."
     : "محتوى ومعلومات رسمية من كيان ميديا لمساعدتك على اتخاذ القرار الرقمي الأنسب لنشاطك التجاري.";
 
   return (
@@ -270,33 +273,9 @@ export default function InternalPageView({
         </>
       )}
 
-      {pageKind === "blog-hub" && (
-        <section className="py-16 sm:py-24 bg-[#f5f5f7]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-extrabold text-[#0a0a0b] mb-8 flex items-center gap-2">
-              <BookOpen className="w-6 h-6 text-[#e11d35]" />
-              جميع المقالات المؤرشفة ({seoRoutes.posts.length})
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {seoRoutes.posts.map((post) => (
-                <Link
-                  key={post.path}
-                  href={`/${post.path}/`}
-                  className="p-5 rounded-2xl bg-white border border-zinc-200 hover:border-[#e11d35] flex flex-col justify-between transition-all"
-                >
-                  <p className="font-bold text-sm text-[#0a0a0b] leading-relaxed line-clamp-2">
-                    {post.title}
-                  </p>
-                  <span className="mt-4 text-xs font-bold text-[#e11d35] inline-flex items-center gap-1">
-                    قراءة المقال
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {pageKind === "blog-hub" && <BlogHubView />}
+
+      {pageKind === "privacy" && <PrivacyPolicyView />}
 
       {pageKind === "faq" && (
         <section className="py-16 sm:py-24 bg-[#f5f5f7]">

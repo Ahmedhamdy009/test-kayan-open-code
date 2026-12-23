@@ -11,7 +11,7 @@ import {
   Lock,
   Globe,
 } from "lucide-react";
-import { KAYAN_BRAND } from "@/data/kayan-data";
+import { KAYAN_BRAND, KAYAN_PROJECT_COUNT } from "@/data/kayan-data";
 import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { AnimatedCounter } from "@/components/MotionPrimitives";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -310,7 +310,7 @@ export default function HeroShowcaseV2() {
                 href="/سابقة-الاعمال/"
                 className="text-xs font-bold text-zinc-300 hover:text-[#e11d35] inline-flex items-center gap-1 transition-colors"
               >
-                تصفح 56 مشروعاً مميزاً
+                تصفح {KAYAN_PROJECT_COUNT} مشروعاً مميزاً
                 <ArrowLeft className="w-3.5 h-3.5" />
               </Link>
             </div>

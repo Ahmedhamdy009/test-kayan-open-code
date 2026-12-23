@@ -11,12 +11,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "استضافة-مواقع-ودعم-فني",
     "الأسئلة-الشائعة",
     "طلب-عرض-سعر",
+    "سياسة-الخصوصية",
   ];
 
   const REDIRECTED_DUPLICATE_PAGES = new Set([
     "عن-كيان-ميديا",
     "about-us",
     "our-services-2",
+    "فريق-العمل",
+    "أعمالنا",
+    "التسويق-الالكتروني",
+    "مواقع-تعريفية",
   ]);
 
   const entries: MetadataRoute.Sitemap = [
@@ -46,7 +51,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...seoRoutes.posts.map((p) => ({
+    ...seoRoutes.posts
+      .filter((p) => !REDIRECTED_DUPLICATE_PAGES.has(p.path))
+      .map((p) => ({
       url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
       lastModified: now,
       changeFrequency: "monthly" as const,

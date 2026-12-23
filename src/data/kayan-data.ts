@@ -1,3 +1,7 @@
+import portfolioMedia from "@/data/portfolio-media.json";
+
+export const KAYAN_PROJECT_COUNT = portfolioMedia.length;
+
 export const KAYAN_BRAND = {
   name: "كيان ميديا",
   nameEn: "Kayan Media",

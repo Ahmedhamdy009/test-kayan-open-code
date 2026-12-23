@@ -346,15 +346,18 @@ export default function ContactSection() {
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      جاري معالجة الطلب...
+                      جاري تجهيز الطلب...
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4" />
-                      إرسال الطلب الآن
+                      <WhatsAppIcon className="w-4 h-4" />
+                      متابعة الطلب عبر واتساب
                     </>
                   )}
                 </button>
+                <p className="text-[11px] sm:text-xs text-zinc-500 text-center leading-relaxed">
+                  سيتم تسجيل طلبك، ثم يظهر لك زر لإتمام المحادثة عبر واتساب بضغطة واحدة.
+                </p>
               </form>
             )}
           </div>
