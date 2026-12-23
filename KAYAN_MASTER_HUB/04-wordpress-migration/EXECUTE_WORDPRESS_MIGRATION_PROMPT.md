@@ -53,11 +53,11 @@
 | :--- | :--- | :--- |
 | المقالات الكاملة | **142 مقالاً مؤرشفاً** (141 في القائمة العامة + مقال قديم مكرر يحوّل 301) | `src/data/wp-snapshot/posts.json` |
 | الصفحات الحقيقية المحفوظة | **38 صفحة في اللقطة** (36 صفحة رسمية مفهرسة) | `src/data/wp-snapshot/pages.json` |
-| أرشيف سابقة الأعمال | **58 رابطاً مؤرشفاً** | `src/data/wp-snapshot/portfolio.json` |
-| معرض الأعمال المميز الحي | **56 مشروعاً فريداً** (`5` هيرو + `6` مشروع بارز + `45` شبكة) | `src/components/PortfolioGalleryV2.tsx` |
+| أرشيف سابقة الأعمال | **59 رابطاً مؤرشفاً** | `src/data/wp-snapshot/portfolio.json` + `wordpress-export/portfolio-inventory.csv` |
+| معرض الأعمال المميز الحي | **57 مشروعاً** بصور حقيقية وروابط مباشرة | `src/components/PortfolioGalleryV2.tsx` |
 | الصور المحلية المضغوطة | **567 ملفاً (`WebP`/`SVG`، ~14.6 MB)** | `public/images/` (شامل `kayan-logo.webp` و`kayan-logo-dark.webp`) |
 | التحويلات الدائمة (`301`) | **46 تحويلاً** (`old_path,new_path,status`) | `redirects-map.csv` و`KAYAN_MASTER_HUB/04-wordpress-migration/wordpress-export/` |
-| خريطة الموقع (`sitemap.xml`) | **235 رابطاً سليماً** | `src/app/sitemap.ts` |
+| خريطة الموقع (`sitemap.xml`) | **236 رابطاً سليماً** | `src/app/sitemap.ts` |
 | المقالات المميزة | 3 مقالات بالشريط الرئيسي | `src/data/featured-posts.json` |
 
 ---
@@ -118,19 +118,19 @@
    - نسخ ملفات التنسيق المجمعة من بناء Next.js + تحميل خطي `IBM Plex Sans Arabic` و`Cairo` محلياً (`woff2`).
    - رفع كافة الصور الـ **567** من `public/images/` مع الحفاظ على المسارات والأسماء.
    - تحويل الهيدر (`header.php`) والفوتر (`footer.php`) وشعار `kayan-logo-dark.webp` والـ SVG (`PaymentLogos`, `WhatsAppIcon`) والزر العائم الواحد.
-   - برمجة ملف `kayan-ui.js` نقي صغير (`Vanilla JS < 15KB` بدون jQuery): تدوير الهيرو الـ 5، قائمة Mega-Menu متوافقة مع الكيبورد، `ServicesStageV2` التفاعلي، معرض الـ 56 مشروعاً بالبحث والفلاتر والفهرس والـ Lightbox، `QuoteBuilder` بواتساب، تبويبات القطاعات، سلايدر الشهادات ومودال الفيديو (`role="dialog"`), وأكورديون الأسئلة الشائعة (`aria-expanded`).
+   - برمجة ملف `kayan-ui.js` نقي صغير (`Vanilla JS < 15KB` بدون jQuery): تدوير الهيرو الـ 5، قائمة Mega-Menu متوافقة مع الكيبورد، `ServicesStageV2` التفاعلي، معرض الـ 57 مشروعاً بالبحث والفلاتر والفهرس والـ Lightbox، `QuoteBuilder` بواتساب، تبويبات القطاعات، سلايدر الشهادات ومودال الفيديو (`role="dialog"`), وأكورديون الأسئلة الشائعة (`aria-expanded`).
 3. **إنشاء أنواع المحتوى المخصصة (`Custom Post Types`):**
-   - `kayan_portfolio` (58 عنصراً مؤرشفاً + حقول: `live_url`, `market`, `category`, `scope`, `highlight`, `featured`).
+   - `kayan_portfolio` (59 عنصراً مؤرشفاً + حقول: `live_url`, `market`, `category`, `scope`, `highlight`, `featured`).
    - `kayan_testimonial` (النص، الاسم، الدولة، الصورة، `youtube_id`).
    - `kayan_service` (الاسم، الرابط العربي القديم، الوصف، المميزات، المؤشرات، الأسئلة الخاصة).
 4. **استيراد كامل البيانات (100% عبر سكربت `WP-CLI` أو REST آمن):**
    - استيراد **142 مقالاً** من `src/data/wp-snapshot/posts.json` بالحفاظ الحرفي على الـ `slug` وتواريخ النشر وتنظيف الـ 3 صور الميتة.
    - استيراد **38 صفحة** من `src/data/wp-snapshot/pages.json` + الصفحات الخمس الجديدة بالحفاظ الحرفي على الـ `slug`.
-   - استيراد **58 مشروع أعمال** من `src/data/wp-snapshot/portfolio.json` + ربط الـ 56 مشروعاً مميزاً بصورهم المحلية.
+   - استيراد **59 مشروع أعمال** من `wordpress-export/portfolio-inventory.csv` + ربط الـ 57 مشروعاً المميزة بصورهم المحلية.
    - بناء الصفحة الرئيسية وصفحات الخدمات الثماني ومن نحن وتواصل معنا داخل **قوالب Elementor** قابلة للتعديل من لوحة التحكم دون لمس الكود.
 5. **إعداد التحويلات والـ SEO والبريد:**
    - استيراد `redirects-map.csv` (**46 تحويلاً `301`**) داخل إضافة **Redirection**.
-   - تفعيل **Rank Math** وإدخال `Organization`/`LocalBusiness` JSON-LD و`Canonical` و`OG:Image` (`https://kayanmedia.com/...`) وتوليد خريطة الموقع الجديدة (`235` رابطاً).
+   - تفعيل **Rank Math** وإدخال `Organization`/`LocalBusiness` JSON-LD و`Canonical` و`OG:Image` (`https://kayanmedia.com/...`) وتوليد خريطة الموقع الجديدة (`236` رابطاً).
    - ربط نموذج التواصل (`Fluent Forms` / `WPForms`) مع **WP Mail SMTP** عبر بريد السيرفر الرسمي وإرسال رسالة اختبار فعلية.
    - تفعيل **WP Rocket** (Minify + Delay JS + LazyLoad مع استثناء صورة الهيرو والشعار).
 
@@ -139,7 +139,7 @@
 ## 8. بوابة القبول والفحص النهائي قبل النقل إلى `kayanmedia.com`
 
 لا تنقل إلى الدومين الرئيسي إلا بعد التأكد بالأرقام من التالي على `Staging`:
-- [ ] جميع الروابط الـ **235** تفتح بحالة `200 OK` (صفر `404`).
+- [ ] جميع الروابط الـ **236** تفتح بحالة `200 OK` (صفر `404`).
 - [ ] جميع التحويلات الـ **46** ترجع `301` إلى رابط نهائي سليم `200 OK`.
 - [ ] صفر صور مكسورة وصفر روابط تشير لمسارات غير موجودة.
 - [ ] فحص فعلي للتصميم والتجاوب على **1440×900** و**768×1024** و**390×844** (خصوصاً الهيدر، الهيرو، المعرض، الخدمات، الأزرار العائمة، الفوتر).
@@ -156,7 +156,7 @@
 1. **مهارة التصميم والنقل وبناء WordPress + Elementor (الأساسية — `v1.2.1`):**
    - المسار: `C:\Users\Ahmed Hamdy\.agents\skills\wp-elementor-architect\SKILL.md`
    - **سبب الاعتماد:** محرك معماري متخصص في تحويل مشاريع `Next.js` / `React` إلى مواقع **WordPress + Elementor** أصلية وقابلة للتعديل بنسبة 100% (يدعم `RTL` العربي، ويعمل بثلاثة أوضاع: `SSH + WP-CLI`، أو `Elementor MCP + REST API`، أو حزمة أوفلاين، ويشمل قوائم التحقق من الأخطاء الشائعة `references/pitfalls-and-qa-checklist.md`).
-   - **ملاحظة تطبيقية خاصة بكيان ميديا:** اعتمد `Elementor` الأصلي لجميع العناوين والفقرات والصور والأزرار والأقسام (لا ترمِ الصفحة داخل ويدجت `HTML` خام)، ولا تُثبّت `WooCommerce` لأن الموقع خدمي وليس متجر بيع منتجات، واحصر أي `Vanilla JS` خفيف فقط في التفاعلات المخصصة (تدوير الهيرو، فلاتر المعرض الـ 56 والـ `Lightbox`، وأداة `QuoteBuilder`).
+   - **ملاحظة تطبيقية خاصة بكيان ميديا:** اعتمد `Elementor` الأصلي لجميع العناوين والفقرات والصور والأزرار والأقسام (لا ترمِ الصفحة داخل ويدجت `HTML` خام)، ولا تُثبّت `WooCommerce` لأن الموقع خدمي وليس متجر بيع منتجات، واحصر أي `Vanilla JS` خفيف فقط في التفاعلات المخصصة (تدوير الهيرو، فلاتر المعرض الـ 57 والـ `Lightbox`، وأداة `QuoteBuilder`).
 
 > **ملاحظة:** مرحلة الحماية والتأمين (`wp-security-architect`) **مؤجلة لمرحلة منفصلة بعد اكتمال التصميم والنقل تماماً** بقرار من أحمد — لا تبدأ بها الآن وركّز 100% على دقة التصميم والنقل الكامل فقط.
 
@@ -167,8 +167,8 @@
 ## 10. حزمة التصدير الحالية (2026-12-23)
 
 - مجلد التصدير: `D:\موقع شركة كيان الرسمي\KAYAN_MASTER_HUB\04-wordpress-migration\wordpress-export\` ويحتوي على:
-  - `routes-inventory.csv` (276 مسار رسمي + 5 صفحات جديدة بحالة كل مسار).
+  - `routes-inventory.csv` (277 مسار رسمي + 5 صفحات جديدة بحالة كل مسار).
   - `posts-inventory.csv`، `pages-inventory.csv`، `portfolio-inventory.csv`.
-  - `sitemap-urls.txt` (235 رابطاً) و`MANIFEST.json`.
+  - `sitemap-urls.txt` (236 رابطاً) و`MANIFEST.json`.
 - تقرير المراجعة: `MIGRATION_READINESS_AUDIT_2026-12-23.md`.
 - بيانات المشاريع الناقصة: 6 مشاريع بانتظار القطاع/السوق/نطاق العمل من الشركة، ومعرض الصور الإضافي والأرقام الموثقة لجميع المشاريع بانتظار توريدها من الشركة.

@@ -42,7 +42,7 @@ export interface CuratedProject {
 }
 
 // Curated, deduplicated showcase using 100% REAL screenshots & live URLs from kayanmedia.com
-// (All 58 original URL paths remain untouched and preserved in kayan-seo-routes.json)
+// (All original archive URL paths remain untouched and preserved in kayan-seo-routes.json)
 const SHOWCASE_PROJECTS: CuratedProject[] = [
   {
     id: "rknthmin",

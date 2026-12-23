@@ -49,7 +49,7 @@ redir_rows = [[r["source"], r["destination"], r["statusCode"]] for r in redirect
 write_csv(os.path.join(HERE, "redirects-map.csv"), ["old_path", "new_path", "status"], redir_rows)
 write_csv(os.path.join(ROOT, "redirects-map.csv"), ["old_path", "new_path", "status"], redir_rows)
 
-# 2) Routes inventory (official 276 routes + newly added pages)
+# 2) Routes inventory (official 277 routes + newly added pages)
 SITEMAP_EXCLUDED = {"عن-كيان-ميديا", "about-us", "our-services-2", "فريق-العمل", "أعمالنا", "التسويق-الالكتروني"}
 NEW_PAGES = [
     ("أنظمة-erp-و-crm", "خدمة جديدة: أنظمة ERP و CRM"),
@@ -113,7 +113,7 @@ write_csv(
     page_rows,
 )
 
-# 5) Portfolio inventory (58 projects with sector/market/scope/highlight)
+# 5) Portfolio inventory (59 projects with sector/market/scope/highlight)
 port_rows = []
 for x in seo["portfolio"]:
     d = portfolio_details.get(x["path"], {})
