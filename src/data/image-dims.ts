@@ -100,6 +100,30 @@ export const IMAGE_DIMS: Record<string, [number, number]> = {
     623,
     382
   ],
+  "/images/services/branding.webp": [
+    1290,
+    600
+  ],
+  "/images/services/erp-crm.webp": [
+    1290,
+    600
+  ],
+  "/images/services/hosting-support.webp": [
+    1290,
+    600
+  ],
+  "/images/services/marketing.webp": [
+    1290,
+    600
+  ],
+  "/images/services/mobile-apps.webp": [
+    1290,
+    600
+  ],
+  "/images/services/seo.webp": [
+    1290,
+    600
+  ],
   "/images/wp/01-final-logo-74221ddc.webp": [
     1200,
     911
@@ -474,6 +498,12 @@ const RESPONSIVE_640W: Record<string, string> = {
   "/images/projects/ips-eg.webp": "/images/projects/ips-eg-640w.webp",
   "/images/projects/elzaharna.webp": "/images/projects/elzaharna-640w.webp",
   "/images/projects/roofhotels.webp": "/images/projects/roofhotels-640w.webp",
+  "/images/services/branding.webp": "/images/services/branding-640w.webp",
+  "/images/services/erp-crm.webp": "/images/services/erp-crm-640w.webp",
+  "/images/services/hosting-support.webp": "/images/services/hosting-support-640w.webp",
+  "/images/services/marketing.webp": "/images/services/marketing-640w.webp",
+  "/images/services/mobile-apps.webp": "/images/services/mobile-apps-640w.webp",
+  "/images/services/seo.webp": "/images/services/seo-640w.webp",
   "/images/wp/modified_image-11-e96cf269.webp": "/images/wp/modified_image-11-e96cf269-640w.webp",
   "/images/wp/capture-5-e8343145.webp": "/images/wp/capture-5-e8343145-640w.webp",
 };

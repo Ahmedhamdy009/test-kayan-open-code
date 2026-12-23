@@ -34,7 +34,8 @@ const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>>
   "hosting-support": ShieldCheck,
 };
 
-// Strictly verified project screenshots matched to their exact service category
+// Verified service visuals: live project screenshots for web design & e-commerce,
+// and official Kayan Media service visuals (local WordPress media library) for the remaining six.
 const VERIFIED_SERVICE_THUMBS: Record<string, { src: string; alt: string }> = {
   "web-design": {
     src: "/images/projects/snoodhotels.webp",
@@ -43,6 +44,30 @@ const VERIFIED_SERVICE_THUMBS: Record<string, { src: string; alt: string }> = {
   ecommerce: {
     src: "/images/projects/elmishkah.webp",
     alt: "مثال حي لمتجر إلكتروني — مؤسسة المشكاة للنجف والفيرفورجيه",
+  },
+  seo: {
+    src: "/images/services/seo.webp",
+    alt: "تحسين محركات البحث — نمو ظهور موقعك في نتائج جوجل",
+  },
+  "mobile-apps": {
+    src: "/images/services/mobile-apps.webp",
+    alt: "برمجة تطبيقات الموبايل — تطبيقات أندرويد وآيفون",
+  },
+  marketing: {
+    src: "/images/services/marketing.webp",
+    alt: "التسويق الإلكتروني — حملات وإدارة منصات التواصل",
+  },
+  branding: {
+    src: "/images/services/branding.webp",
+    alt: "تصميم الهوية التجارية — دليل بصري متكامل للعلامة",
+  },
+  "erp-crm": {
+    src: "/images/services/erp-crm.webp",
+    alt: "أنظمة ERP و CRM — إدارة العملاء والمخزون والمبيعات",
+  },
+  "hosting-support": {
+    src: "/images/services/hosting-support.webp",
+    alt: "الاستضافة السحابية والدعم الفني — استقرار وحماية",
   },
 };
 
@@ -178,6 +203,7 @@ export default function ServicesHubView() {
                           width={dims.width}
                           height={dims.height}
                           loading="lazy"
+                          decoding="async"
                           alt={thumb.alt}
                           className="w-full h-full object-contain bg-[#0b0b0f] transition-transform duration-500 group-hover:scale-[1.02]"
                         />
