@@ -22,6 +22,7 @@ import {
 import { KAYAN_BRAND } from "@/data/kayan-data";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 // Verbatim app types from the archived kayanmedia.com/برمجة-التطبيقات/ page
 const APP_TYPES = [
@@ -142,7 +143,7 @@ const APP_ADVANTAGES = [
   },
 ];
 
-const APP_FAQS: FaqEntry[] = [
+export const APP_FAQS: FaqEntry[] = [
   {
     q: "ما هي برمجة التطبيقات وماذا تشمل؟",
     a: "عملية تصميم وتطوير تطبيقات مخصصة تعمل على الهواتف الذكية والأجهزة اللوحية، وتشمل التخطيط والتصميم، التطوير والبرمجة، الاختبار والإطلاق، ثم الصيانة والتحديثات.",
@@ -423,6 +424,12 @@ export default function MobileAppsServiceView() {
           </div>
         </div>
       </section>
+
+      <ServiceProjectsShowcase
+        service="mobile-apps"
+        title="تطبيقات ومنصات رقمية نفذناها"
+        description="نماذج حقيقية من مواقع ومنصات وتطبيقات قامت كيان ميديا ببنائها لعملائها في مصر والسعودية."
+      />
 
       {/* 6. FAQs (All in SSR HTML) */}
       <section className="py-14 sm:py-16 bg-[#f6f6f8] border-b border-black/8">

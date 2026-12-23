@@ -8,15 +8,21 @@ export interface FaqEntry {
   a: string;
 }
 
-export default function ServicesFaqAccordion({ items }: { items: FaqEntry[] }) {
+export default function ServicesFaqAccordion({
+  items,
+  idPrefix = "srv-faq",
+}: {
+  items: FaqEntry[];
+  idPrefix?: string;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <div className="space-y-3">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
-        const btnId = `srv-faq-trigger-${idx}`;
-        const panelId = `srv-faq-panel-${idx}`;
+        const btnId = `${idPrefix}-trigger-${idx}`;
+        const panelId = `${idPrefix}-panel-${idx}`;
         return (
           <div
             key={item.q}

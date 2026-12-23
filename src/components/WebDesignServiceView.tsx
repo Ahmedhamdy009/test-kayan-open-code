@@ -66,6 +66,34 @@ const WEB_FEATURES = [
   },
 ];
 
+// What the client actually receives with every website project (grounded in the documented service deliverables)
+const WEB_DELIVERABLES = [
+  {
+    title: "تصميم مخصص يعكس هوية نشاطك",
+    desc: "واجهة مصممة خصيصاً لنشاطك وجمهورك بدلاً من قالب جاهز، بهوية بصرية متسقة ورسالة واضحة.",
+  },
+  {
+    title: "توافق كامل مع الجوال والسيو",
+    desc: "تصميم Responsive متجاوب مع جميع الشاشات، مع بنية برمجية نظيفة وتهيئة تقنية أساسية لمحركات البحث.",
+  },
+  {
+    title: "سرعة تحميل عالية",
+    desc: "تحسين الأداء وسرعة التحميل لتجربة تصفح سلسة ورفع رضا الزوار وجاهزية الظهور في نتائج البحث.",
+  },
+  {
+    title: "لوحة تحكم مرنة وسهلة",
+    desc: "إدارة النصوص والصور والمنتجات وتحديث المحتوى بنفسك بسهولة دون الحاجة إلى مبرمج.",
+  },
+  {
+    title: "أمان وحماية متقدمة",
+    desc: "شهادة SSL وتشفير البيانات ونسخ احتياطي دوري لحماية موقعك وبيانات عملائك من التهديدات.",
+  },
+  {
+    title: "تكامل ودعم فني مستمر",
+    desc: "ربط واتساب ونماذج التواصل مع الموقع، ودعم فني وتحديثات مستمرة بعد الإطلاق.",
+  },
+];
+
 // Verbatim 4-step workflow from live kayanmedia.com/تصميم-مواقع-أنترنت/
 const WEB_WORKFLOW = [
   { step: "01", title: "دراسة الاحتياجات" },
@@ -103,7 +131,7 @@ const WEB_EXAMPLES = [
 ];
 
 // Verbatim official Web Design FAQs (zero prices, zero ranking guarantees)
-const WEB_FAQS: FaqEntry[] = [
+export const WEB_FAQS: FaqEntry[] = [
   {
     q: "ما هي تكلفة تصميم موقع إلكتروني في شركة كيان ميديا؟",
     a: "تختلف التكلفة بناءً على حجم المشروع والمميزات المطلوبة. في كيان ميديا، نقدم باقات متنوعة تناسب الشركات الناشئة والكبرى، مع ضمان الحصول على أفضل قيمة مقابل السعر، مع تصميمات حصرية وبرمجة خاصة تدعم نمو أعمالك.",
@@ -208,7 +236,62 @@ export default function WebDesignServiceView() {
         </div>
       </section>
 
-      {/* 2. Original Website Types (Porcelain Band) */}
+      {/* 2. What You Get (White Band) */}
+      <section className="py-14 sm:py-20 bg-white border-b border-black/8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
+              <span className="w-8 h-[2px] bg-[#b51226]" />
+              ماذا ستحصل عليه؟
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
+              ماذا ستحصل عليه في خدمة تصميم المواقع؟
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-700 leading-[1.85]">
+              كل ما يحتاجه موقعك ليحقق أهدافك: تصميم مخصص، أداء سريع، توافق مع الجوال والسيو،
+              لوحة تحكم مرنة، وحماية ودعم مستمر بعد الإطلاق.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {WEB_DELIVERABLES.map((item) => (
+              <article
+                key={item.title}
+                className="p-6 rounded-3xl bg-[#f6f6f8] border border-black/10 space-y-2.5"
+              >
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#e11d35] shrink-0" />
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#070708]">{item.title}</h3>
+                </div>
+                <p className="text-sm text-zinc-700 leading-[1.85]">{item.desc}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
+                "مرحباً كيان ميديا، أرغب في تحليل موقعي مجاناً وخدمة تصميم المواقع."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#007a52] hover:bg-[#006342] text-white text-sm font-bold transition-colors min-h-[44px]"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>اطلب تحليل موقعك مجاناً</span>
+            </a>
+            <Link
+              href="/طلب-عرض-سعر/"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#070708] hover:bg-[#e11d35] text-white text-sm font-bold transition-colors min-h-[44px]"
+            >
+              <span>اطلب عرض سعر مخصص</span>
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Original Website Types (Porcelain Band) */}
       <section className="py-14 sm:py-20 bg-[#f6f6f8] border-b border-black/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="max-w-2xl">

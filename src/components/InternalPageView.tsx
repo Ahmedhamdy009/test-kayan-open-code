@@ -33,7 +33,8 @@ import PrivacyPolicyView from "@/components/PrivacyPolicyView";
 import { POST_FEATURED_IMAGES } from "@/data/post-featured-images";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
-import FaqAccordion from "@/components/FaqAccordion";
+import OffersPageView from "@/components/OffersPageView";
+import FaqHubView from "@/components/FaqHubView";
 import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
 
 interface PortfolioDetails {
@@ -48,7 +49,7 @@ const PORTFOLIO_DETAILS = portfolioDetailsData as Record<string, PortfolioDetail
 
 interface InternalPageProps {
   slugPath: string;
-  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "privacy" | "preserved-page";
+  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "privacy" | "offers" | "preserved-page";
   title: string;
   matchedService?: ServiceItem;
   wpHtml?: string;
@@ -88,7 +89,7 @@ export default function InternalPageView({
     : pageKind === "quote"
     ? "حدّد متطلبات مشروعك في خطوات بسيطة لنجهّز لك عرض سعر واضح وخطة تنفيذ تناسب نشاطك."
     : pageKind === "contact"
-    ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — فريقنا جاهز للرد عليك."
+    ? "املأ النموذج أدناه أو تواصل مباشرةً مع أقرب فرع في مدينة نصر أو المعادي — نسعد بالرد عليك خلال ساعات العمل الرسمية: السبت – الخميس من 9:00 صباحاً حتى 6:00 مساءً."
     : pageKind === "portfolio-item"
     ? portfolioDetails?.scope ||
       "تفاصيل مشروع نفذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث."
@@ -296,13 +297,9 @@ export default function InternalPageView({
 
       {pageKind === "privacy" && <PrivacyPolicyView />}
 
-      {pageKind === "faq" && (
-        <section className="py-16 sm:py-24 bg-[#f5f5f7]">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <FaqAccordion />
-          </div>
-        </section>
-      )}
+      {pageKind === "faq" && <FaqHubView />}
+
+      {pageKind === "offers" && <OffersPageView />}
 
       {pageKind === "quote" && <QuoteBuilder />}
 
@@ -439,7 +436,7 @@ export default function InternalPageView({
                 <div>
                   <h3 className="text-lg sm:text-xl font-black">هل لديك استفسار حول «{title}»؟</h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-1">
-                    تواصل مع فريق كيان ميديا مباشرةً — فريقنا جاهز للرد عليك في أي وقت.
+                    تواصل مع فريق كيان ميديا مباشرةً — نسعد بالرد عليك خلال ساعات العمل الرسمية: السبت – الخميس من 9:00 صباحاً حتى 6:00 مساءً.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3 shrink-0">
@@ -472,7 +469,7 @@ export default function InternalPageView({
         );
       })()}
 
-      {/* Always end with crisp contact section */}
+      {/* Always end with crisp contact section (once per page) */}
       {pageKind !== "quote" && <ContactSection />}
     </>
   );

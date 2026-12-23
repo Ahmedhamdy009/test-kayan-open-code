@@ -69,8 +69,61 @@ const ECOMMERCE_EXAMPLES = [
   },
 ];
 
+// Real store types we build (examples mapped to verified portfolio projects)
+const STORE_TYPES = [
+  {
+    icon: ShoppingBag,
+    title: "متاجر التجزئة والمنتجات",
+    desc: "متجر لبيع المنتجات للعملاء الأفراد مع تصنيفات وسلة شراء ودفع إلكتروني وتوصيل — مثل مؤسسة المشكاة للنجف والفيرفورجيه ومتجر دكتور فاي.",
+  },
+  {
+    icon: PackageCheck,
+    title: "المتاجر المتخصصة",
+    desc: "متجر يركز على فئة أو منتج محدد ويبني تجربة عرض وطلب سريعة — مثل المتخصصون للمفاتيح والأقفال الذكية.",
+  },
+  {
+    icon: Truck,
+    title: "متاجر الجملة والتوريد B2B",
+    desc: "كتالوج ومنصة توريد للشركات والمشروعات مع طلبات جملة وتوريد — مثل اكستريم لمنتجات الفنادق ومؤسسة بشري جروب للتكييفات.",
+  },
+  {
+    icon: BarChart3,
+    title: "المتاجر متعددة الفئات",
+    desc: "بنية متجر تستوعب آلاف المنتجات وتصنيفات متعددة وتقارير مبيعات — مثل منصة إن مصر دوت كوم ومتجر أوديو مصر.",
+  },
+];
+
+// Special e-commerce execution steps (grounded in documented integrations & features)
+const ECOMMERCE_STEPS = [
+  {
+    step: "01",
+    title: "دراسة النشاط والكتالوج",
+    desc: "نحدد فئات المنتجات وهويتك وبوابات الدفع المناسبة للسوق المستهدف في مصر أو السعودية أو الخليج.",
+  },
+  {
+    step: "02",
+    title: "هيكلة المتجر وتجربة الشراء",
+    desc: "بناء التصنيفات وصفحات المنتجات والسلة والدفع بواجهة سريعة ومتوافقة مع الهاتف.",
+  },
+  {
+    step: "03",
+    title: "ربط الدفع والشحن والواتساب",
+    desc: "ربط بوابات الدفع وشركات الشحن وحساب التوصيل تلقائياً وإشعارات واتساب لتحديث حالة الطلب.",
+  },
+  {
+    step: "04",
+    title: "اختبار رحلة الشراء والإطلاق",
+    desc: "تجربة الطلب والدفع والتوصيل على الهاتف والكمبيوتر قبل إطلاق المتجر للعملاء.",
+  },
+  {
+    step: "05",
+    title: "متابعة المبيعات والتحسين",
+    desc: "متابعة تحليلات المبيعات وسلوك العملاء وتحسين تجربة الشراء باستمرار.",
+  },
+];
+
 // Verified e-commerce FAQs (zero prices, zero ranking guarantees)
-const ECOMMERCE_FAQS: FaqEntry[] = [
+export const ECOMMERCE_FAQS: FaqEntry[] = [
   {
     q: "هل يمكن ربط المتجر ببوابات الدفع وشركات الشحن في مصر والسعودية؟",
     a: "نعم، نربط متجرك بأشهر بوابات الدفع المحلية والدولية مثل باي موب وماي فاتورة وسترايب وفوري وتمارا وتابي، إضافةً إلى شركات الشحن وإشعارات واتساب.",
@@ -220,7 +273,75 @@ export default function EcommerceServiceView() {
         </div>
       </section>
 
-      {/* 3. Payment Gateways & Shipping Integration (Dark Band) */}
+      {/* 3. Store Types (White Band) */}
+      <section className="py-14 sm:py-20 bg-white border-b border-black/8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2 mb-2.5">
+              <span className="w-8 h-[2px] bg-[#b51226]" />
+              ماذا نقدم لك؟
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
+              أنواع المتاجر الإلكترونية التي ننفذها
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {STORE_TYPES.map((type) => {
+              const Icon = type.icon;
+              return (
+                <article
+                  key={type.title}
+                  className="p-7 rounded-3xl bg-[#f6f6f8] border border-black/10 hover:border-[#e11d35]/60 transition-all space-y-4"
+                >
+                  <span className="w-12 h-12 rounded-2xl bg-[#e11d35]/10 text-[#b51226] flex items-center justify-center">
+                    <Icon className="w-6 h-6" />
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#070708]">{type.title}</h3>
+                  <p className="text-sm sm:text-base text-zinc-700 leading-[1.85]">{type.desc}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. E-commerce Specific Steps (Porcelain Band) */}
+      <section className="py-14 sm:py-20 bg-[#f6f6f8] border-b border-black/8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
+              <span className="w-8 h-[2px] bg-[#b51226]" />
+              خطوات واضحة
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
+              خطوات خاصة بتنفيذ المتجر الإلكتروني
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-700 leading-[1.85]">
+              مسار عملي من دراسة الكتالوج حتى متابعة المبيعات، مع ربط الدفع والشحن وإشعارات واتساب.
+            </p>
+          </div>
+
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {ECOMMERCE_STEPS.map((st) => (
+              <li
+                key={st.step}
+                className="p-5 rounded-2xl bg-white border border-black/10 space-y-3 flex flex-col"
+              >
+                <span className="w-10 h-10 rounded-xl bg-[#070708] text-white font-mono font-black text-sm flex items-center justify-center">
+                  {st.step}
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold text-[#070708] leading-snug">
+                  {st.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">{st.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. Payment Gateways & Shipping Integration (Dark Band) */}
       <section className="py-14 sm:py-20 bg-[#070708] text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-4">

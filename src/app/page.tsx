@@ -181,7 +181,7 @@ export default function HomePage() {
               إجابات واضحة قبل بدء مشروعك
             </h2>
             <p className="text-sm text-zinc-700 leading-relaxed">
-              لم تجد إجابة سؤالك؟ تحدث مباشرةً مع مستشارنا الآن — فريقنا جاهز للرد عليك.
+              لم تجد إجابة سؤالك؟ تحدث مباشرةً مع مستشارنا — نسعد بالرد عليك خلال ساعات العمل الرسمية.
             </p>
             <div className="flex flex-col gap-2.5 pt-1">
               <a

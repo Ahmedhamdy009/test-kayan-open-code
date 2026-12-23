@@ -151,7 +151,7 @@ const SEO_PROJECTS = [
 ];
 
 // Verified SEO FAQs — no ranking guarantees, no invented numbers
-const SEO_FAQS: FaqEntry[] = [
+export const SEO_FAQS: FaqEntry[] = [
   {
     q: "هل تضمنون ظهور الموقع في المرتبة الأولى على جوجل؟",
     a: "لا نقدّم وعوداً مضمونة بمرتبة محددة لأن نتائج البحث تتغير باستمرار، لكننا نلتزم بخطة عمل واضحة ومبنية على دراسة المنافسين وتقارير أداء شفافة توضح التقدم والخطوات القادمة.",

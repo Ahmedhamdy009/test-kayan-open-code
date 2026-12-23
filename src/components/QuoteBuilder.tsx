@@ -257,7 +257,7 @@ export default function QuoteBuilder() {
               )}
             </div>
             <p className="text-xs text-zinc-600 mb-4 -mt-3 leading-relaxed">
-              تُحدد التكلفة الدقيقة والجدول الزمني بعد مراجعة ملخص طلبك — فريقنا جاهز للرد عليك.
+              تُحدد التكلفة الدقيقة والجدول الزمني بعد مراجعة ملخص طلبك — نسعد بالرد عليك خلال ساعات العمل الرسمية.
             </p>
 
             <div className="space-y-3">

@@ -19,6 +19,7 @@ import {
 import { KAYAN_BRAND } from "@/data/kayan-data";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 // Verbatim marketing types from the archived kayanmedia.com/التسويق-الالكتروني-2/ page
 const MARKETING_TYPES = [
@@ -158,7 +159,7 @@ const MARKETING_ADVANTAGES = [
   },
 ];
 
-const MARKETING_FAQS: FaqEntry[] = [
+export const MARKETING_FAQS: FaqEntry[] = [
   {
     q: "ما هي خدمات التسويق الإلكتروني التي تقدمونها؟",
     a: "نقدم إدارة الحملات الإعلانية المدفوعة، وتحسين محركات البحث (SEO)، وإدارة حسابات التواصل الاجتماعي، والتسويق بالمحتوى، وتسويق البريد الإلكتروني، والتسويق عبر المؤثرين، وتحليل البيانات لتطوير الأداء.",
@@ -464,6 +465,12 @@ export default function MarketingServiceView() {
           </div>
         </div>
       </section>
+
+      <ServiceProjectsShowcase
+        service="marketing"
+        title="مشاريع حقيقية وصلت لعملائها"
+        description="نماذج من مشاريع كيان ميديا المبنية على وضوح العرض وسرعة الوصول وطلبات العملاء المباشرة عبر الهاتف وواتساب."
+      />
 
       {/* 6. FAQs (All in SSR HTML) */}
       <section className="py-14 sm:py-16 bg-[#f6f6f8] border-b border-black/8">

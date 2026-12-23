@@ -19,6 +19,7 @@ import {
 import { KAYAN_BRAND } from "@/data/kayan-data";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 // New page per the approved plan (section 9) — built in Kayan's voice from verified data only
 const ERP_MODULES = [
@@ -116,7 +117,7 @@ const ERP_BENEFITS = [
   },
 ];
 
-const ERP_FAQS: FaqEntry[] = [
+export const ERP_FAQS: FaqEntry[] = [
   {
     q: "ما الفرق بين نظام ERP ونظام CRM؟",
     a: "نظام CRM يركز على إدارة العملاء والمبيعات والمتابعات وخدمة العملاء، بينما نظام ERP يربط قطاعات الشركة كاملة مثل المبيعات والمخزون والفواتير والموارد البشرية في منصة واحدة. ونحن نوفر النظامين بما يتناسب مع حجم نشاطك.",
@@ -365,6 +366,12 @@ export default function ErpCrmServiceView() {
           </div>
         </div>
       </section>
+
+      <ServiceProjectsShowcase
+        service="erp-crm"
+        title="منصات وحلول تشغيل من أعمالنا"
+        description="نماذج من منصات الحجز والبيع وإدارة الكتالوج التي بناها فريق كيان — نفس منهجية التكامل والربط التي نطبقها في أنظمة ERP وCRM."
+      />
 
       {/* 5. FAQs (All in SSR HTML) */}
       <section className="py-14 sm:py-16 bg-[#f6f6f8] border-b border-black/8">

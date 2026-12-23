@@ -101,8 +101,8 @@ export default function ContactSection() {
                 هل لديك فكرة مشروع؟ <span className="text-[#e11d35]">لنحوّلها إلى واقع</span>
               </h2>
               <p className="text-zinc-300 mt-4 leading-relaxed">
-                لمزيد من المعلومات والاستفسارات يرجى التواصل معنا — فريقنا جاهز للرد عليك في أي
-                وقت.
+                لمزيد من المعلومات والاستفسارات يرجى التواصل معنا — نسعد بالرد عليك خلال
+                ساعات العمل الرسمية: السبت – الخميس من 9:00 صباحاً حتى 6:00 مساءً.
               </p>
             </div>
 
@@ -169,7 +169,7 @@ export default function ContactSection() {
           <div className="lg:col-span-7 bg-white text-[#070708] rounded-3xl p-6 sm:p-10 shadow-2xl">
             <h3 className="text-2xl font-black mb-1">أرسل لنا رسالة</h3>
             <p className="text-sm text-zinc-600 mb-6">
-              املأ النموذج وفريقنا جاهز للرد عليك في أوقات الدوام الرسمي.
+              املأ النموذج وسيتواصل معك فريقنا خلال ساعات العمل الرسمية (السبت – الخميس، 9:00 صباحاً – 6:00 مساءً).
             </p>
 
             {result ? (

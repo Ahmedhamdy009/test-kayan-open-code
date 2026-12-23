@@ -14,6 +14,7 @@ import {
 import { KAYAN_BRAND } from "@/data/kayan-data";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 // Identity components per the approved internal pages plan + verified kayan-data.ts
 const BRAND_COMPONENTS = [
@@ -81,7 +82,7 @@ const PRINT_MATERIALS = [
   "كتالوجات وبروشورات ومطبوعات الشركات",
 ];
 
-const BRAND_FAQS: FaqEntry[] = [
+export const BRAND_FAQS: FaqEntry[] = [
   {
     q: "ما هي الهوية التجارية ولماذا أحتاجها؟",
     a: "الهوية التجارية هي أساس نجاح أي شركة، فهي تخبر المستهلك بما تقدمه من جودة وما يميزك عن المنافسين. نحن متخصصون في بناء العلامات التجارية وتوصيل شعارك وتصاميم الهوية المؤسسية وفق المعايير المهنية.",
@@ -312,6 +313,12 @@ export default function BrandingServiceView() {
           </div>
         </div>
       </section>
+
+      <ServiceProjectsShowcase
+        service="branding"
+        title="هويات بصرية حقيقية نفذناها"
+        description="نماذج من مشاريع كيان ميديا التي بدأت بهوية بصرية متسقة: من متاجر المنتجات إلى الضيافة والمجموعات متعددة الأنشطة."
+      />
 
       {/* 5. FAQs (All in SSR HTML) */}
       <section className="py-14 sm:py-16 bg-[#f6f6f8] border-b border-black/8">

@@ -18,6 +18,7 @@ import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { PaymentLogoMark } from "@/components/PaymentLogos";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 // Verified hosting & support deliverables (from src/data/kayan-data.ts and homepage InfrastructureSectionV4)
 const HOSTING_DELIVERABLES = [
@@ -80,7 +81,7 @@ const SUPPORT_ITEMS = [
   },
 ];
 
-const HOSTING_FAQS: FaqEntry[] = [
+export const HOSTING_FAQS: FaqEntry[] = [
   {
     q: "هل توفرون استضافة ونقل موقعي الحالي؟",
     a: "نعم، نوفر استضافة سريعة ومستقرة وننفذ الإعداد والربط والاختبار الكامل قبل التسليم مع دعم فني متواصل وحل أي مشكلة قد تظهر أثناء النقل.",
@@ -393,6 +394,12 @@ export default function HostingServiceView() {
           </div>
         </div>
       </section>
+
+      <ServiceProjectsShowcase
+        service="hosting-support"
+        title="مواقع ومنصات حقيقية من أعمالنا"
+        description="نماذج من مشاريع كيان ميديا المتنوعة التي تعتمد على بنية سريعة واستقرار وحماية مستمرة."
+      />
 
       {/* 6. FAQs (All in SSR HTML) */}
       <section className="py-14 sm:py-16 bg-[#f6f6f8] border-b border-black/8">

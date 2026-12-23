@@ -17,6 +17,7 @@ type PageKind =
   | "quote"
   | "post"
   | "privacy"
+  | "offers"
   | "preserved-page";
 
 // Pages removed from the build until real company content is supplied (fake demo team page)
@@ -153,6 +154,10 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     title: "سياسة الخصوصية",
     pageKind: "privacy",
   },
+  "عروض-تصميم-مواقع-الانترنت": {
+    title: "عروض كيان ميديا",
+    pageKind: "offers",
+  },
 };
 
 function resolveRoute(slugPath: string): RouteMeta | null {
@@ -206,6 +211,8 @@ export async function generateMetadata({
       ? "استعرض خدمات كيان ميديا الثماني: تصميم المواقع، المتاجر الإلكترونية، السيو، تطبيقات الموبايل، التسويق، الهويات، أنظمة ERP وCRM، والاستضافة والدعم."
       : route.pageKind === "privacy"
       ? "سياسة الخصوصية في كيان ميديا: تعرّف على البيانات التي نجمعها وكيفية استخدامها وحمايتها وحقوقك في تعديلها أو حذفها."
+      : route.pageKind === "offers"
+      ? "عروض كيان ميديا الحقيقية: تصميم مواقع، متاجر إلكترونية، سيو، هويات بصرية، تطبيقات موبايل، أنظمة ERP/CRM، واستضافة ودعم فني — بمواصفات موثقة وبدون أسعار أو خصومات غير معتمدة."
       : route.matchedService?.shortDesc ||
         `${route.title} — كيان ميديا لتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`;
 
@@ -227,9 +234,9 @@ export async function generateMetadata({
       url: canonicalUrl,
       images: [
         {
-          url: "/images/projects/snoodhotels.webp",
-          width: 1280,
-          height: 584,
+          url: "/og/kayan-share.jpg",
+          width: 1200,
+          height: 630,
           alt: route.title,
         },
       ],
@@ -238,7 +245,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description: customDesc,
-      images: ["/images/projects/snoodhotels.webp"],
+      images: ["/og/kayan-share.jpg"],
     },
   };
 }
