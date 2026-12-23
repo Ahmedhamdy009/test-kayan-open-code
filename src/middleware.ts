@@ -34,7 +34,12 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(target, rule.statusCode);
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  // Keep preview/test deployments out of search engines (official domain stays indexable).
+  if (req.nextUrl.hostname.endsWith(".vercel.app")) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
 }
 
 export const config = {

@@ -79,7 +79,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/المقالات/" className="hover:text-white transition-colors">
+                <Link href="/أفضل-شركات-تصميم-مواقع-انترنت/" className="hover:text-white transition-colors">
                   المقالات والدليل
                 </Link>
               </li>

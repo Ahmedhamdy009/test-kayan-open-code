@@ -36,6 +36,7 @@ import QuoteBuilder from "@/components/QuoteBuilder";
 import OffersPageView from "@/components/OffersPageView";
 import FaqHubView from "@/components/FaqHubView";
 import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
+import IntroSitesServiceView from "@/components/IntroSitesServiceView";
 
 interface PortfolioDetails {
   sector: string;
@@ -49,7 +50,7 @@ const PORTFOLIO_DETAILS = portfolioDetailsData as Record<string, PortfolioDetail
 
 interface InternalPageProps {
   slugPath: string;
-  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "privacy" | "offers" | "preserved-page";
+  pageKind: "service" | "about" | "services-hub" | "portfolio-hub" | "portfolio-item" | "blog-hub" | "contact" | "faq" | "quote" | "post" | "privacy" | "offers" | "intro-sites" | "preserved-page";
   title: string;
   matchedService?: ServiceItem;
   wpHtml?: string;
@@ -95,6 +96,8 @@ export default function InternalPageView({
       "تفاصيل مشروع نفذته شركة كيان ميديا وفق معايير التصميم المخصص وسرعة التحميل وتهيئة محركات البحث."
     : pageKind === "privacy"
     ? "تعرّف على كيفية جمع بياناتك واستخدامها وحمايتها في موقع كيان ميديا، وحقوقك في تعديلها أو حذفها."
+    : pageKind === "intro-sites"
+    ? "مواقع تعريفية احترافية تعرّف بنشاطك وخدماتك وتقود الزائر للتواصل — تصميم متجاوب وسريع وتهيئة لمحركات البحث وإدارة محتوى مرنة."
     : "محتوى ومعلومات رسمية من كيان ميديا لمساعدتك على اتخاذ القرار الرقمي الأنسب لنشاطك التجاري.";
 
   return (
@@ -303,6 +306,8 @@ export default function InternalPageView({
 
       {pageKind === "quote" && <QuoteBuilder />}
 
+      {pageKind === "intro-sites" && <IntroSitesServiceView />}
+
       {(pageKind === "portfolio-item" || pageKind === "post" || pageKind === "preserved-page") && (() => {
         const mediaItem =
           pageKind === "portfolio-item"
@@ -430,6 +435,50 @@ export default function InternalPageView({
                     {heroSubtitle}
                   </p>
                 </div>
+              )}
+
+              {slugPath === "web-design-company-in-egypt" && (
+                <aside className="rounded-2xl border border-black/10 bg-[#f6f6f8] p-6 sm:p-8 space-y-4">
+                  <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
+                    <span className="w-8 h-[2px] bg-[#b51226]" />
+                    روابط ذات صلة
+                  </p>
+                  <h2 className="text-xl sm:text-2xl font-black text-[#070708] leading-snug">
+                    هل تبحث عن خدمة تصميم المواقع بشكل عام؟
+                  </h2>
+                  <p className="text-sm sm:text-base text-zinc-700 leading-relaxed">
+                    هذه الصفحة مخصصة للسوق المصري ودليل اختيار شركة تصميم مواقع في مصر. للتعرف على
+                    الخدمة بشكل شامل راجع صفحة{" "}
+                    <Link
+                      href="/تصميم-مواقع-أنترنت/"
+                      className="font-extrabold text-[#b51226] hover:underline"
+                    >
+                      تصميم وتطوير المواقع الإلكترونية
+                    </Link>
+                    ، وتصفّح{" "}
+                    <Link
+                      href="/سابقة-الاعمال/"
+                      className="font-extrabold text-[#b51226] hover:underline"
+                    >
+                      سابقة أعمال كيان ميديا
+                    </Link>
+                    ، واقرأ أيضاً{" "}
+                    <Link
+                      href="/كيف-تختار-شركة-تصميم-مواقع؟-دليل-كامل-2026/"
+                      className="font-extrabold text-[#b51226] hover:underline"
+                    >
+                      كيف تختار شركة تصميم مواقع؟ دليل كامل 2026
+                    </Link>{" "}
+                    و
+                    <Link
+                      href="/أفضل-شركات-تصميم-المواقع-في-مصر/"
+                      className="font-extrabold text-[#b51226] hover:underline"
+                    >
+                      أفضل شركات تصميم المواقع في مصر
+                    </Link>
+                    .
+                  </p>
+                </aside>
               )}
 
               <div className="p-6 sm:p-8 rounded-2xl bg-[#070708] text-white flex flex-col sm:flex-row items-center justify-between gap-4">

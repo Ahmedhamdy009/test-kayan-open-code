@@ -203,6 +203,12 @@ export default function ServicesHubView() {
             >
               تصميم موقع تعريفي
             </Link>
+            <Link
+              href="/web-design-company-in-egypt/"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-black/15 hover:border-[#070708] text-[#070708] text-sm font-bold transition-colors min-h-[44px]"
+            >
+              شركة تصميم مواقع في مصر
+            </Link>
             <a
               href={`https://wa.me/${KAYAN_BRAND.whatsapp}?text=${encodeURIComponent(
                 "مرحباً كيان ميديا، أرغب في الاستفسار عن خدماتكم."
@@ -393,9 +399,16 @@ export default function ServicesHubView() {
                 href="/تصميم-مواقع-أنترنت/"
                 className="font-bold text-[#b51226] hover:underline"
               >
-                تصميم مواقع في مصر
+                خدمة تصميم المواقع
               </Link>{" "}
-              التي نقدمها.
+              التي نقدمها، ولتفاصيل السوق المصري راجع صفحة{" "}
+              <Link
+                href="/web-design-company-in-egypt/"
+                className="font-bold text-[#b51226] hover:underline"
+              >
+                شركة تصميم مواقع في مصر
+              </Link>
+              .
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Link

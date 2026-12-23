@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingDock from "@/components/FloatingDock";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+import { getSiteUrl, isPreviewSite } from "@/lib/site-url";
 
 const ibmArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
@@ -21,27 +22,8 @@ const cairo = Cairo({
   display: "swap",
 });
 
-function resolveSiteUrl(): string {
-  const clean = (value: string) =>
-    value.replace(/^https?:\/\//, "").replace(/\/+$/, "");
-
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/+$/, "");
-
-  // Vercel exposes the stable production domain of the project here (e.g.
-  // kayan-media-test.vercel.app on preview, or the custom domain in production),
-  // unlike VERCEL_URL which is deployment-specific.
-  const projectProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (projectProduction) return `https://${clean(projectProduction)}`;
-
-  const deploymentUrl = process.env.VERCEL_URL?.trim();
-  if (deploymentUrl) return `https://${clean(deploymentUrl)}`;
-
-  return KAYAN_BRAND.domain;
-}
-
 export const metadata: Metadata = {
-  metadataBase: new URL(resolveSiteUrl()),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
     template: "%s | كيان ميديا",
@@ -86,10 +68,9 @@ export const metadata: Metadata = {
       "حلول رقمية متكاملة: تصميم مواقع، متاجر إلكترونية، سيو، تطبيقات موبايل، وتسويق إلكتروني منذ 2008.",
     images: ["/og/kayan-share.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: isPreviewSite()
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
   icons: {
     icon: KAYAN_BRAND.faviconUrl,
     apple: KAYAN_BRAND.faviconUrl,

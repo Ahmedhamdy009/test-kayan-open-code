@@ -18,6 +18,7 @@ type PageKind =
   | "post"
   | "privacy"
   | "offers"
+  | "intro-sites"
   | "preserved-page";
 
 // Pages removed from the build until real company content is supplied (fake demo team page)
@@ -150,6 +151,10 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     title: "اطلب عرض سعر مخصص لمشروعك",
     pageKind: "quote",
   },
+  "مواقع-تعريفية": {
+    title: "تصميم مواقع تعريفية",
+    pageKind: "intro-sites",
+  },
   "سياسة-الخصوصية": {
     title: "سياسة الخصوصية",
     pageKind: "privacy",
@@ -213,6 +218,10 @@ export async function generateMetadata({
       ? "سياسة الخصوصية في كيان ميديا: تعرّف على البيانات التي نجمعها وكيفية استخدامها وحمايتها وحقوقك في تعديلها أو حذفها."
       : route.pageKind === "offers"
       ? "عروض كيان ميديا الحقيقية: تصميم مواقع، متاجر إلكترونية، سيو، هويات بصرية، تطبيقات موبايل، أنظمة ERP/CRM، واستضافة ودعم فني — بمواصفات موثقة وبدون أسعار أو خصومات غير معتمدة."
+      : route.pageKind === "intro-sites"
+      ? "تصميم مواقع تعريفية احترافية للشركات والمؤسسات في مصر والسعودية: تصميم متجاوب وسريع، لوحة تحكم مرنة، تهيئة لمحركات البحث، ودعم فني بعد التسليم — كيان ميديا منذ 2008."
+      : slugPath === "web-design-company-in-egypt"
+      ? "شركة كيان ميديا لتصميم المواقع في مصر والسعودية منذ 2008: نصمم ونبرمج مواقع سريعة ومتجاوبة ومهيأة لمحركات البحث تناسب نشاطك، مع عرض سعر مخصص لمشروعك."
       : route.matchedService?.shortDesc ||
         `${route.title} — كيان ميديا لتصميم المواقع وتحسين محركات البحث في مصر والسعودية منذ 2008.`;
 

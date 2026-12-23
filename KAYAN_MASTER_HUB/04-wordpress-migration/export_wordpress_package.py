@@ -37,6 +37,22 @@ featured_posts = load("src/data/featured-posts.json")
 redirect_map = {r["source"]: r for r in redirects}
 
 
+def redirect_source_key(value):
+    try:
+        from urllib.parse import unquote
+        value = unquote(value)
+    except Exception:
+        pass
+    return "/" + value.strip("/") + "/"
+
+
+REDIRECT_SOURCES = {redirect_source_key(s) for s in redirect_map}
+
+
+def is_redirected(path):
+    return redirect_source_key(path) in REDIRECT_SOURCES
+
+
 def write_csv(path, header, rows):
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -65,6 +81,7 @@ def route_row(group, path, title, in_sitemap=True):
     r = redirect_map.get(p)
     status = r["statusCode"] if r else 200
     target = r["destination"] if r else ""
+    in_sitemap = bool(in_sitemap) and not is_redirected(path)
     return [group, path, title, status, target, "نعم" if in_sitemap else "لا"]
 
 
@@ -135,13 +152,15 @@ urls = [f"{base}/"]
 for p, _ in NEW_PAGES:
     urls.append(f"{base}/" + "/".join(quote(seg, safe="") for seg in p.split("/")) + "/")
 for x in seo["pages"]:
-    if x["path"] in SITEMAP_EXCLUDED:
+    if x["path"] in SITEMAP_EXCLUDED or is_redirected(x["path"]):
         continue
     urls.append(f"{base}/" + "/".join(quote(seg, safe="") for seg in x["path"].split("/")) + "/")
 for x in seo["portfolio"]:
+    if is_redirected(x["path"]):
+        continue
     urls.append(f"{base}/" + "/".join(quote(seg, safe="") for seg in x["path"].split("/")) + "/")
 for x in seo["posts"]:
-    if x["path"] in SITEMAP_EXCLUDED:
+    if x["path"] in SITEMAP_EXCLUDED or is_redirected(x["path"]):
         continue
     urls.append(f"{base}/" + "/".join(quote(seg, safe="") for seg in x["path"].split("/")) + "/")
 seen = set(); sitemap = []

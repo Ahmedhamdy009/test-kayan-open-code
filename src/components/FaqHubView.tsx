@@ -144,9 +144,9 @@ export default function FaqHubView() {
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div className="space-y-1.5">
-                  <h3 id={`faq-${cat.id}-title`} className="text-xl sm:text-2xl font-black text-[#070708]">
+                  <h2 id={`faq-${cat.id}-title`} className="text-xl sm:text-2xl font-black text-[#070708]">
                     {cat.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs sm:text-sm text-zinc-600">{cat.desc}</p>
                 </div>
                 {cat.href && (

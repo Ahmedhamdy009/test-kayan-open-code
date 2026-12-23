@@ -41,7 +41,7 @@ function isLightInkLogo(url: string) {
 }
 
 export default function HomePage() {
-  // Compact 3-article strip on homepage: latest articles first (full archive lives at /المقالات/)
+  // Compact 3-article strip on homepage: latest articles first (full archive lives at /أفضل-شركات-تصميم-مواقع-انترنت/)
   type LatestCard = { path: string; title: string; date: string; excerpt: string; image: string };
   const latestPosts = (Object.values(blogCardsData) as LatestCard[])
     .filter((p) => p.date && p.image)
@@ -183,6 +183,13 @@ export default function HomePage() {
             <p className="text-sm text-zinc-700 leading-relaxed">
               لم تجد إجابة سؤالك؟ تحدث مباشرةً مع مستشارنا — نسعد بالرد عليك خلال ساعات العمل الرسمية.
             </p>
+            <Link
+              href="/web-design-company-in-egypt/"
+              className="inline-flex items-center gap-2 text-sm font-extrabold text-[#b51226] hover:text-[#070708] transition-colors"
+            >
+              شركة تصميم مواقع في مصر — دليل الاختيار والتنفيذ
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
             <div className="flex flex-col gap-2.5 pt-1">
               <a
                 href={`tel:${KAYAN_BRAND.phone}`}
@@ -219,7 +226,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/المقالات/"
+              href="/أفضل-شركات-تصميم-مواقع-انترنت/"
               className="inline-flex items-center gap-2 text-sm font-extrabold text-[#070708] hover:text-[#e11d35] transition-colors"
             >
               تصفح كل المقالات ({seoRoutes.posts.filter((p) => p.path !== "التسويق-الالكتروني").length})

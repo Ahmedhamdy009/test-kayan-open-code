@@ -490,6 +490,26 @@ export default function WebDesignServiceView() {
       <section className="py-12 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
           <h2 className="text-xl sm:text-2xl font-black text-[#070708]">خدمات وروابط مرتبطة</h2>
+          <div className="rounded-2xl bg-[#070708] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-3xl">
+              <p className="text-xs font-extrabold text-[#ff8a98]">للسوق المصري تحديداً</p>
+              <h3 className="text-lg sm:text-xl font-black leading-snug">
+                شركة تصميم مواقع في مصر — دليل الاختيار والتنفيذ
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                هذه الصفحة تعرض خدمة تصميم المواقع بشكل عام. إذا كان نشاطك في مصر وتريد تفاصيل
+                السوق المصري وأنواع المواقع ومراحل التنفيذ وطريقة الاختيار، اطّلع على الصفحة
+                المتخصصة.
+              </p>
+            </div>
+            <Link
+              href="/web-design-company-in-egypt/"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-[#070708] text-sm font-extrabold transition-colors min-h-[44px] shrink-0"
+            >
+              <span>تصفح صفحة مصر</span>
+              <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
+            </Link>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {RELATED_SERVICES.map((rl) => (
               <Link

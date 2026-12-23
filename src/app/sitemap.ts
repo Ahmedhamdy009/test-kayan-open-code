@@ -1,6 +1,19 @@
 import type { MetadataRoute } from "next";
 import seoRoutes from "@/data/kayan-seo-routes.json";
+import redirectsData from "@/data/redirects.json";
 import { KAYAN_BRAND } from "@/data/kayan-data";
+
+function normalizeRedirectPath(value: string): string {
+  try {
+    return decodeURIComponent(value).replace(/^\/+|\/+$/g, "");
+  } catch {
+    return value.replace(/^\/+|\/+$/g, "");
+  }
+}
+
+const REDIRECT_SOURCES = new Set(
+  (redirectsData as { source: string }[]).map((r) => normalizeRedirectPath(r.source))
+);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = KAYAN_BRAND.domain;
@@ -37,21 +50,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     ...seoRoutes.pages
-      .filter((p) => !REDIRECTED_DUPLICATE_PAGES.has(p.path))
+      .filter(
+        (p) =>
+          !REDIRECTED_DUPLICATE_PAGES.has(p.path) &&
+          !REDIRECT_SOURCES.has(normalizeRedirectPath(p.path))
+      )
       .map((p) => ({
         url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
         lastModified: now,
         changeFrequency: "monthly" as const,
         priority: 0.85,
       })),
-    ...seoRoutes.portfolio.map((p) => ({
-      url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    ...seoRoutes.portfolio
+      .filter((p) => !REDIRECT_SOURCES.has(normalizeRedirectPath(p.path)))
+      .map((p) => ({
+        url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     ...seoRoutes.posts
-      .filter((p) => !REDIRECTED_DUPLICATE_PAGES.has(p.path))
+      .filter(
+        (p) =>
+          !REDIRECTED_DUPLICATE_PAGES.has(p.path) &&
+          !REDIRECT_SOURCES.has(normalizeRedirectPath(p.path))
+      )
       .map((p) => ({
       url: `${base}/${p.path.split("/").map(encodeURIComponent).join("/")}/`,
       lastModified: now,

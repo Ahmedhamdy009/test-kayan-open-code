@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Mail, Phone, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Mail, Phone, ShieldCheck } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
@@ -47,9 +46,9 @@ export default function PrivacyPolicyView() {
             <span className="w-8 h-[2px] bg-[#b51226]" />
             الخصوصية وحماية البيانات
           </p>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
-            سياسة الخصوصية
-          </h2>
+          <p className="text-2xl sm:text-4xl font-black text-[#070708] leading-tight">
+            الخصوصية وحماية البيانات في كيان ميديا
+          </p>
           <p className="text-sm sm:text-base text-zinc-700 leading-[1.95]">
             نحرص في كيان ميديا على خصوصية زوار موقعنا وعملائنا، وتوضح هذه الصفحة نوع البيانات
             التي نجمعها وكيفية استخدامها وحمايتها عند استخدامك للموقع أو التواصل معنا. باستخدامك
@@ -59,10 +58,10 @@ export default function PrivacyPolicyView() {
 
         {PRIVACY_SECTIONS.map((sec) => (
           <div key={sec.title} className="space-y-4">
-            <h3 className="text-xl font-extrabold text-[#070708] flex items-center gap-2.5">
+            <h2 className="text-xl font-extrabold text-[#070708] flex items-center gap-2.5">
               <ShieldCheck className="w-5 h-5 text-[#b51226]" />
               {sec.title}
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               {sec.items.map((item) => (
                 <li
@@ -78,7 +77,7 @@ export default function PrivacyPolicyView() {
         ))}
 
         <div className="p-6 sm:p-8 rounded-3xl bg-[#070708] text-white space-y-4">
-          <h3 className="text-lg sm:text-xl font-black">حقوقك والتواصل معنا</h3>
+          <h2 className="text-lg sm:text-xl font-black">حقوقك والتواصل معنا</h2>
           <p className="text-sm text-zinc-300 leading-relaxed">
             يمكنك طلب تعديل أو حذف بياناتك التي شاركتها معنا عبر قنوات التواصل الرسمية، وسنستجيب
             لطلبك في حدود المتطلبات التشغيلية والقانونية.
@@ -114,21 +113,6 @@ export default function PrivacyPolicyView() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link
-            href="/أتصل-بنا/"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#070708] hover:bg-[#e11d35] text-white text-sm font-bold transition-colors"
-          >
-            تواصل معنا
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/طلب-عرض-سعر/"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-black/15 hover:border-[#070708] text-[#070708] text-sm font-bold transition-colors"
-          >
-            طلب عرض سعر
-          </Link>
-        </div>
       </div>
     </section>
   );
