@@ -20,6 +20,7 @@ import InternalHero from "@/components/InternalHero";
 import AboutPageView from "@/components/AboutPageView";
 import ServicesHubView from "@/components/ServicesHubView";
 import WebDesignServiceView from "@/components/WebDesignServiceView";
+import EcommerceServiceView from "@/components/EcommerceServiceView";
 import ContactSection from "@/components/ContactSection";
 import QuoteBuilder from "@/components/QuoteBuilder";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -81,6 +82,8 @@ export default function InternalPageView({
             ? "مجموعة شاملة من الخدمات الرقمية لتصميم المواقع والمتاجر والتطبيقات وتحسين محركات البحث والتسويق في مصر والسعودية."
             : matchedService?.id === "web-design"
             ? "في كيان ميديا، نحن متخصصون في تقديم خدمات تصميم مواقع الإنترنت التي تمنحك حضوراً رقمياً قوياً يعكس هوية علامتك التجارية بفعالية."
+            : matchedService?.id === "ecommerce"
+            ? "متاجر إلكترونية سريعة ومتوافقة مع الهاتف، مربوطة ببوابات الدفع وشركات الشحن، ومصممة لرفع معدل إتمام الشراء."
             : heroSubtitle
         }
         whatsappContext={title}
@@ -94,8 +97,12 @@ export default function InternalPageView({
 
       {/* Specialized Body per kind */}
       {pageKind === "service" && matchedService?.id === "web-design" && <WebDesignServiceView />}
+      {pageKind === "service" && matchedService?.id === "ecommerce" && <EcommerceServiceView />}
 
-      {pageKind === "service" && matchedService && matchedService.id !== "web-design" && (
+      {pageKind === "service" &&
+        matchedService &&
+        matchedService.id !== "web-design" &&
+        matchedService.id !== "ecommerce" && (
         <section className="py-16 sm:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-7 space-y-6">
