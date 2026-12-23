@@ -475,6 +475,10 @@ export const IMAGE_DIMS: Record<string, [number, number]> = {
   "/images/wp/wordpress-82edeb3b.webp": [
     1000,
     228
+  ],
+  "/images/wp/rknthmin-866fa962.webp": [
+    1000,
+    625
   ]
 };
 

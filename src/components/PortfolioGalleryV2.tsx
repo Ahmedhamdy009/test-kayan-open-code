@@ -45,6 +45,18 @@ export interface CuratedProject {
 // (All 58 original URL paths remain untouched and preserved in kayan-seo-routes.json)
 const SHOWCASE_PROJECTS: CuratedProject[] = [
   {
+    id: "rknthmin",
+    path: "سابقة أعمالنا/الركن-الثمين",
+    title: "الركن الثمين للمجوهرات والذهب",
+    domain: "rknthmin.com.sa",
+    liveUrl: "https://rknthmin.com.sa/",
+    image: "/images/wp/rknthmin-866fa962.webp",
+    category: "متاجر ومنصات",
+    market: "السعودية",
+    scope: "موقع عرض تشكيلات المجوهرات والذهب",
+    highlight: "تصميم أنيق يبرز تشكيلات المجوهرات والذهب",
+  },
+  {
     id: "snoodhotels",
     path: "سابقة أعمالنا/شـركة-سـنود-الفندقية",
     title: "شركة سنود الفندقية",

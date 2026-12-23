@@ -1,15 +1,15 @@
 {
   "source_repo_root": "D:\\موقع شركة كيان الرسمي",
-  "official_routes_total": 276,
+  "official_routes_total": 277,
   "redirects_301": 46,
-  "sitemap_urls": 235,
+  "sitemap_urls": 236,
   "posts_archived": 142,
   "posts_listed_in_blog": 141,
   "pages_snapshot": 38,
   "pages_indexed_official": 36,
-  "portfolio_projects": 58,
-  "portfolio_with_metadata": 52,
-  "portfolio_with_highlight": 52,
+  "portfolio_projects": 59,
+  "portfolio_with_metadata": 53,
+  "portfolio_with_highlight": 53,
   "portfolio_missing_metadata": [
     "سابقة أعمالنا/شركة-النورس-لنقل-الاثاث",
     "سابقة أعمالنا/اعرف-أفضل-5-شركات-في-كل-مجال-بالسعودية",
@@ -37,7 +37,7 @@
   "notes": [
     "جميع التحويلات 301 مصدرها الوحيد src/data/redirects.json وتنفذ عبر src/middleware.ts.",
     "6 مشاريع في سابقة الأعمال بانتظار بيانات القطاع/السوق/نطاق العمل من الشركة (PROJECTS_CONTENT_GAPS.csv).",
-    "معرض الصور الإضافي والأرقام الموثقة لكل المشاريع (58) بانتظار توريدها من الشركة قبل إضافتها في ووردبريس.",
+    "معرض الصور الإضافي والأرقام الموثقة لكل المشاريع (59) بانتظار توريدها من الشركة قبل إضافتها في ووردبريس.",
     "المقال التسويق-الالكتروني مؤرشف ضمن 142 لكنه 301 إلى صفحة خدمة التسويق، لذلك القائمة العامة تعرض 141 مقالاً.",
     "مواقع-تعريفية صفحة 200 ومضافة لخريطة الموقع وموصولة من أعلى صفحة خدماتنا."
   ]

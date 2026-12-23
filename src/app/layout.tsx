@@ -21,8 +21,14 @@ const cairo = Cairo({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://kayanmedia.com");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(KAYAN_BRAND.domain),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "أفضل شركة تصميم مواقع في مصر والسعودية | كيان ميديا",
     template: "%s | كيان ميديا",
