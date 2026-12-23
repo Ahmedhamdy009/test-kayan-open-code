@@ -4,11 +4,20 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Calendar, Search } from "lucide-react";
 import seoRoutes from "@/data/kayan-seo-routes.json";
-import blogDates from "@/data/blog-dates.json";
+import blogCardsData from "@/data/blog-cards.json";
 
-const DATE_MAP = blogDates as Record<string, string>;
+interface BlogCard {
+  path: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  image: string;
+}
+
+const CARDS = blogCardsData as Record<string, BlogCard>;
 
 function formatArabicDate(iso: string): string {
+  if (!iso) return "";
   const d = new Date(`${iso}T00:00:00`);
   if (Number.isNaN(d.getTime())) return iso;
   try {
@@ -24,16 +33,23 @@ function formatArabicDate(iso: string): string {
 
 const PAGE_SIZE = 12;
 
+const ALL_POSTS: BlogCard[] = seoRoutes.posts
+  .map((p) => CARDS[p.path] || { path: p.path, title: p.title, date: "", excerpt: "", image: "" })
+  .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
 export default function BlogHubView() {
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const posts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return seoRoutes.posts.filter((p) => {
-      if (!q) return true;
-      return p.title.toLowerCase().includes(q) || p.path.toLowerCase().includes(q);
-    });
+    if (!q) return ALL_POSTS;
+    return ALL_POSTS.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q) ||
+        p.path.toLowerCase().includes(q)
+    );
   }, [query]);
 
   const displayed = posts.slice(0, visibleCount);
@@ -52,6 +68,9 @@ export default function BlogHubView() {
               <BookOpen className="w-6 h-6 text-[#e11d35]" />
               جميع المقالات المؤرشفة ({seoRoutes.posts.length})
             </h2>
+            <p className="text-xs sm:text-sm text-zinc-500 mt-2">
+              مرتبة من الأحدث إلى الأقدم
+            </p>
           </div>
 
           <div className="relative w-full lg:w-80">
@@ -76,35 +95,54 @@ export default function BlogHubView() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {displayed.map((post) => {
-                const date = DATE_MAP[post.path];
-                return (
-                  <Link
-                    key={post.path}
-                    href={`/${post.path}/`}
-                    className="p-5 rounded-2xl bg-white border border-zinc-200 hover:border-[#e11d35] flex flex-col justify-between gap-4 transition-all"
-                  >
-                    <p className="font-bold text-sm text-[#0a0a0b] leading-relaxed line-clamp-3">
-                      {post.title}
-                    </p>
-                    <div className="flex items-center justify-between text-xs">
-                      {date ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {displayed.map((post) => (
+                <Link
+                  key={post.path}
+                  href={`/${post.path}/`}
+                  className="group rounded-2xl bg-white border border-zinc-200 hover:border-[#e11d35] overflow-hidden flex flex-col transition-all"
+                >
+                  <div className="aspect-[16/9] bg-[#f6f6f8] border-b border-black/5 flex items-center justify-center overflow-hidden">
+                    {post.image ? (
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    ) : (
+                      <BookOpen className="w-8 h-8 text-zinc-300" />
+                    )}
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div className="space-y-2">
+                      <h3 className="font-extrabold text-base text-[#0a0a0b] leading-snug line-clamp-2 group-hover:text-[#b51226] transition-colors">
+                        {post.title}
+                      </h3>
+                      {post.excerpt && (
+                        <p className="text-xs text-zinc-600 leading-relaxed line-clamp-2">
+                          {post.excerpt}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      {post.date ? (
                         <span className="text-zinc-500 inline-flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5 text-[#e11d35]" />
-                          {formatArabicDate(date)}
+                          {formatArabicDate(post.date)}
                         </span>
                       ) : (
                         <span />
                       )}
-                      <span className="font-bold text-[#e11d35] inline-flex items-center gap-1">
+                      <span className="font-bold text-[#e11d35] inline-flex items-center gap-1 shrink-0">
                         قراءة المقال
                         <ArrowLeft className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                  </Link>
-                );
-              })}
+                  </div>
+                </Link>
+              ))}
             </div>
 
             {remaining > 0 && (

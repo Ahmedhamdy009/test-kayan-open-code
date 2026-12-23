@@ -4,7 +4,7 @@ import { KAYAN_BRAND, PARTNER_LOGOS } from "@/data/kayan-data";
 import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import seoRoutes from "@/data/kayan-seo-routes.json";
-import featuredPostsData from "@/data/featured-posts.json";
+import blogCardsData from "@/data/blog-cards.json";
 import HeroShowcaseV2 from "@/components/HeroShowcaseV2";
 import ServicesStageV2 from "@/components/ServicesStageV2";
 import PortfolioGalleryV2 from "@/components/PortfolioGalleryV2";
@@ -41,12 +41,13 @@ function isLightInkLogo(url: string) {
 }
 
 export default function HomePage() {
-  // Compact 3-article strip on homepage (full 142-article archive lives at /المقالات/)
-  const stripPosts = [
-    featuredPostsData[3], // كيف تختار شركة تصميم مواقع؟ دليل كامل 2026
-    featuredPostsData[4], // إليك كيف تساعدك خدمات seo
-    featuredPostsData[2], // أكبر شركات البرمجة في مصر
-  ].filter(Boolean);
+  // Compact 3-article strip on homepage: latest articles first (full 142-article archive lives at /المقالات/)
+  type LatestCard = { path: string; title: string; date: string; excerpt: string; image: string };
+  const latestPosts = (Object.values(blogCardsData) as LatestCard[])
+    .filter((p) => p.date && p.image)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+  const stripPosts = latestPosts;
 
   const logoRowA = PARTNER_LOGOS.slice(0, 7);
   const logoRowB = PARTNER_LOGOS.slice(7);
@@ -214,7 +215,7 @@ export default function HomePage() {
             <div>
               <p className="text-xs font-extrabold text-[#e11d35] mb-1">المكتبة المعرفية</p>
               <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">
-                مختارات من مدونة كيان ميديا
+                أحدث مقالات كيان ميديا
               </h2>
             </div>
             <Link
