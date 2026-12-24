@@ -99,11 +99,11 @@ export default function HeroShowcaseV2() {
             </motion.div>
 
             <h1 className="text-3xl sm:text-5xl xl:text-[50px] font-black leading-[1.3] text-white text-balance">
-              <span className="block">أفضل شركة تصميم مواقع</span>
+              <span className="block">أفضل شركة تصميم مواقع{" "}</span>
               <span className="block mt-1">
-                في{" "}
+                <span className="text-[#ff475f]">وسيو</span> في{" "}
                 <span className="inline-block border-b-4 border-[#e11d35] pb-1.5 text-white">
-                  مصر والسعودية
+                  مصر والوطن العربي
                 </span>
               </span>
             </h1>
