@@ -29,9 +29,18 @@ export function middleware(req: NextRequest) {
   const rule = REDIRECT_MAP.get(normalized);
 
   if (rule) {
-    const target = req.nextUrl.clone();
+    const target = new URL(req.url);
     target.pathname = rule.destination;
     return NextResponse.redirect(target, rule.statusCode);
+  }
+
+  // Since skipTrailingSlashRedirect is enabled, preserve Next's previous 308
+  // behavior for normal paths without a trailing slash (skip static files).
+  const hasFileExtension = /\.[a-zA-Z0-9]+$/.test(rawPath);
+  if (!decoded.endsWith("/") && !hasFileExtension) {
+    const target = new URL(req.url);
+    target.pathname = `${decoded}/`;
+    return NextResponse.redirect(target, 308);
   }
 
   const response = NextResponse.next();
