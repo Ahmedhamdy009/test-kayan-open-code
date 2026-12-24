@@ -12,8 +12,8 @@
 | الصفحات الحقيقية المحفوظة | 38 صفحة في اللقطة (36 صفحة رسمية مفهرسة + صفحات مكررة/محولة) | `src/data/wp-snapshot/pages.json` + `src/data/kayan-seo-routes.json` |
 | أرشيف سابقة الأعمال | 59 رابطاً مؤرشفاً + معرض 57 مشروعاً بصور حقيقية + بيانات قطاع/سوق/نطاق عمل لـ 53 مشروعاً | `src/data/wp-snapshot/portfolio.json` + `PortfolioGalleryV2.tsx` |
 | الصور المحلية المضغوطة | 567 ملفاً (`WebP` / `SVG` بحجم ~14.6 ميجابايت) | `public/images/` (شامل `kayan-logo-dark.webp`) |
-| التحويلات الدائمة (301) | 59 تحويلاً جاهزاً للاستيراد الفوري (57 قديماً + تحويلا `/page/1/` وتصحيح رابط برنامج الفاتورة) | `redirects-map.csv` + `src/data/redirects.json` |
-| الروابط في خريطة الموقع | 236 رابطاً سليماً | `src/app/sitemap.ts` |
+| التحويلات الدائمة (301) | 61 تحويلاً جاهزاً للاستيراد الفوري (57 قديماً + 4 إضافات: `/page/1/`، تصحيح رابط برنامج الفاتورة، `/برمجه-المواقع-والتطبيقات/`، وصفحة أقل تكلفة) | `redirects-map.csv` + `src/data/redirects.json` |
+| الروابط في خريطة الموقع | 234 رابطاً سليماً | `src/app/sitemap.ts` |
 
 ---
 
@@ -67,15 +67,15 @@
 
 ### المرحلة 4: النماذج والتحويلات والـ SEO
 1. ربط نموذج التواصل (`Fluent Forms` / `WPForms`) مع **WP Mail SMTP** عبر بريد السيرفر الرسمي (`info@kayanmedia.com` / `support@kayanmedia.com`) وإجراء اختبار إرسال واستقبال فعلي.
-2. استيراد ملف `redirects-map.csv` (59 تحويلاً دائماً `301`) داخل إضافة **Redirection** (نفس الملف في جذر المستودع وفي مجلد `04-wordpress-migration`).
+2. استيراد ملف `redirects-map.csv` (61 تحويلاً دائماً `301`) داخل إضافة **Redirection** (نفس الملف في جذر المستودع وفي مجلد `04-wordpress-migration`).
 3. تفعيل **Rank Math** وضبط:
    - `Organization` / `LocalBusiness` JSON-LD (بنفس بيانات الفرعين والهاتف الموثقة).
    - `Canonical` و`OG:Image` لكل صفحة.
-   - إعادة توليد `sitemap_index.xml` والتأكد من تطابق جميع الروابط الـ 236.
+   - إعادة توليد `sitemap_index.xml` والتأكد من تطابق جميع الروابط الـ 234.
 
 ### المرحلة 5: الفحص النهائي والإطلاق
 1. اختبار فعلي على Staging (ديسكتوب 1440px + موبايل 390px):
-   - فحص كافة الـ 236 رابطاً والـ 59 تحويلاً (صفر `404`).
+   - فحص كافة الـ 234 رابطاً والـ 61 تحويلاً (صفر `404`).
    - التحقق من عدم وجود أي صور مكسورة أو روابط تشير لملفات قديمة مفقودة.
    - اختبار إرسال النموذج، زر واتساب، الاتصال، القائمة المنسدلة، Lightbox، والأسئلة الشائعة.
    - فحص السرعة (Core Web Vitals) مع **WP Rocket**.
@@ -95,7 +95,7 @@
 - **حزمة بيانات النقل:** `KAYAN_MASTER_HUB/04-wordpress-migration/wordpress-export/` وتشمل:
   - `routes-inventory.csv` — كل مسارات الموقع الرسمي (277) + الصفحات الجديدة وحالة كل مسار (200 / 301) وهدفه.
   - `posts-inventory.csv` / `pages-inventory.csv` / `portfolio-inventory.csv` — جرد كامل للاستيراد إلى ووردبريس.
-  - `sitemap-urls.txt` — روابط خريطة الموقع الـ 236 النهائية.
+  - `sitemap-urls.txt` — روابط خريطة الموقع الـ 234 النهائية.
   - `MANIFEST.json` — ملخص الأعداد والفجوات المتبقية.
 - **توليد الحزمة:** `python KAYAN_MASTER_HUB/04-wordpress-migration/export_wordpress_package.py`.
 - **تقرير المراجعة والجاهزية:** `MIGRATION_READINESS_AUDIT_2026-12-23.md`.

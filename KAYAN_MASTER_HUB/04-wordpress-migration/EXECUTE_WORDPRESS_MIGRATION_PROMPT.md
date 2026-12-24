@@ -56,8 +56,8 @@
 | أرشيف سابقة الأعمال | **59 رابطاً مؤرشفاً** | `src/data/wp-snapshot/portfolio.json` + `wordpress-export/portfolio-inventory.csv` |
 | معرض الأعمال المميز الحي | **57 مشروعاً** بصور حقيقية وروابط مباشرة | `src/components/PortfolioGalleryV2.tsx` |
 | الصور المحلية المضغوطة | **567 ملفاً (`WebP`/`SVG`، ~14.6 MB)** | `public/images/` (شامل `kayan-logo.webp` و`kayan-logo-dark.webp`) |
-| التحويلات الدائمة (`301`) | **59 تحويلاً** (`old_path,new_path,status`) | `redirects-map.csv` و`KAYAN_MASTER_HUB/04-wordpress-migration/wordpress-export/` |
-| خريطة الموقع (`sitemap.xml`) | **236 رابطاً سليماً** | `src/app/sitemap.ts` |
+| التحويلات الدائمة (`301`) | **61 تحويلاً** (`old_path,new_path,status`) | `redirects-map.csv` و`KAYAN_MASTER_HUB/04-wordpress-migration/wordpress-export/` |
+| خريطة الموقع (`sitemap.xml`) | **234 رابطاً سليماً** | `src/app/sitemap.ts` |
 | المقالات المميزة | 3 مقالات بالشريط الرئيسي | `src/data/featured-posts.json` |
 
 ---
@@ -130,8 +130,8 @@
    - استيراد **59 مشروع أعمال** من `wordpress-export/portfolio-inventory.csv` + ربط الـ 57 مشروعاً المميزة بصورهم المحلية.
    - بناء الصفحة الرئيسية وصفحات الخدمات الثماني ومن نحن وتواصل معنا داخل **قوالب Elementor** قابلة للتعديل من لوحة التحكم دون لمس الكود.
 5. **إعداد التحويلات والـ SEO والبريد:**
-   - استيراد `redirects-map.csv` (**59 تحويلاً `301`**) داخل إضافة **Redirection**.
-   - تفعيل **Rank Math** وإدخال `Organization`/`LocalBusiness` JSON-LD و`Canonical` و`OG:Image` (`https://kayanmedia.com/...`) وتوليد خريطة الموقع الجديدة (`236` رابطاً).
+   - استيراد `redirects-map.csv` (**61 تحويلاً `301`**) داخل إضافة **Redirection**.
+   - تفعيل **Rank Math** وإدخال `Organization`/`LocalBusiness` JSON-LD و`Canonical` و`OG:Image` (`https://kayanmedia.com/...`) وتوليد خريطة الموقع الجديدة (`234` رابطاً).
    - ربط نموذج التواصل (`Fluent Forms` / `WPForms`) مع **WP Mail SMTP** عبر بريد السيرفر الرسمي وإرسال رسالة اختبار فعلية.
    - تفعيل **WP Rocket** (Minify + Delay JS + LazyLoad مع استثناء صورة الهيرو والشعار).
 
@@ -140,8 +140,8 @@
 ## 8. بوابة القبول والفحص النهائي قبل النقل إلى `kayanmedia.com`
 
 لا تنقل إلى الدومين الرئيسي إلا بعد التأكد بالأرقام من التالي على `Staging`:
-- [ ] جميع الروابط الـ **236** تفتح بحالة `200 OK` (صفر `404`).
-- [ ] جميع التحويلات الـ **59** ترجع `301` إلى رابط نهائي سليم `200 OK`.
+- [ ] جميع الروابط الـ **234** تفتح بحالة `200 OK` (صفر `404`).
+- [ ] جميع التحويلات الـ **61** ترجع `301` إلى رابط نهائي سليم `200 OK`.
 - [ ] صفر صور مكسورة وصفر روابط تشير لمسارات غير موجودة.
 - [ ] فحص فعلي للتصميم والتجاوب على **1440×900** و**768×1024** و**390×844** (خصوصاً الهيدر، الهيرو، المعرض، الخدمات، الأزرار العائمة، الفوتر).
 - [ ] تجربة إرسال نموذج التواصل واستلامه على البريد الرسمي، وتجربة زر واتساب والاتصال والخرائط.
@@ -170,6 +170,6 @@
 - مجلد التصدير: `D:\موقع شركة كيان الرسمي\KAYAN_MASTER_HUB\04-wordpress-migration\wordpress-export\` ويحتوي على:
   - `routes-inventory.csv` (277 مسار رسمي + 5 صفحات جديدة بحالة كل مسار).
   - `posts-inventory.csv`، `pages-inventory.csv`، `portfolio-inventory.csv`.
-  - `sitemap-urls.txt` (236 رابطاً) و`MANIFEST.json`.
+  - `sitemap-urls.txt` (234 رابطاً) و`MANIFEST.json`.
 - تقرير المراجعة: `MIGRATION_READINESS_AUDIT_2026-12-23.md`.
 - بيانات المشاريع الناقصة: 6 مشاريع بانتظار القطاع/السوق/نطاق العمل من الشركة، ومعرض الصور الإضافي والأرقام الموثقة لجميع المشاريع بانتظار توريدها من الشركة.
