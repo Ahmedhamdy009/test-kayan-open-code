@@ -4,7 +4,6 @@ import {
   BarChart3,
   CheckCircle2,
   CreditCard,
-  ExternalLink,
   PackageCheck,
   ShieldCheck,
   ShoppingBag,
@@ -12,10 +11,10 @@ import {
   Truck,
 } from "lucide-react";
 import { KAYAN_BRAND, KAYAN_PROJECT_COUNT, PAYMENT_INTEGRATIONS } from "@/data/kayan-data";
-import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { PaymentLogoMark } from "@/components/PaymentLogos";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 // Verified e-commerce features (from src/data/kayan-data.ts — zero invented claims)
 const ECOMMERCE_FEATURES = [
@@ -38,34 +37,6 @@ const ECOMMERCE_FEATURES = [
     icon: BarChart3,
     title: "إدارة المبيعات والعملاء",
     desc: "تحليلات مبيعات وكوبونات خصم ونظام عملاء، مع لوحة تحكم لإدارة المنتجات والمخزون والفواتير وتقارير مبيعات دقيقة.",
-  },
-];
-
-// Verified store examples from the curated portfolio (un-cropped object-contain)
-const ECOMMERCE_EXAMPLES = [
-  {
-    title: "مؤسسة المشكاة للنجف والفيرفورجيه",
-    domain: "elmishkah.com",
-    market: "مصر",
-    image: "/images/projects/elmishkah.webp",
-    liveUrl: "https://elmishkah.com/",
-    detailPath: "/سابقة أعمالنا/مؤسسة-المشكاة-للنجف-والفيرفورجيه/",
-  },
-  {
-    title: "المتخصصون للمفاتيح والأقفال الذكية",
-    domain: "keyspecialist.shop",
-    market: "السعودية",
-    image: "/images/wp/capture-12-b7405640.webp",
-    liveUrl: "https://keyspecialist.shop/",
-    detailPath: "/سابقة أعمالنا/المتخصصون-للمفاتيح/",
-  },
-  {
-    title: "متجر دكتور فاي — Dr. Phi",
-    domain: "dr-phi.com",
-    market: "مصر",
-    image: "/images/wp/capture-5-e8343145.webp",
-    liveUrl: "https://dr-phi.com/",
-    detailPath: "/سابقة أعمالنا/متجر-dr-phi/",
   },
 ];
 
@@ -390,85 +361,11 @@ export default function EcommerceServiceView() {
         </div>
       </section>
 
-      {/* 4. Real Live Store Examples (Dark Band — Un-cropped object-contain) */}
-      <section className="py-14 sm:py-20 bg-[#0b0b0f] text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-extrabold text-[#ff8a98] flex items-center gap-2 mb-2">
-                <span className="w-8 h-[2px] bg-[#e11d35]" />
-                نماذج حقيقية من أعمالنا
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-white">
-                متاجر إلكترونية نفذناها لعملائنا
-              </h2>
-            </div>
-            <Link
-              href="/سابقة-الاعمال/"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-[#ff8a98] min-h-[44px] py-2"
-            >
-              <span>تصفح {KAYAN_PROJECT_COUNT} مشروعاً مميزاً</span>
-              <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {ECOMMERCE_EXAMPLES.map((ex) => {
-              const dims = getImgDims(ex.image);
-              return (
-                <article
-                  key={ex.domain}
-                  className="rounded-2xl bg-[#111116] border border-white/10 hover:border-[#e11d35]/60 overflow-hidden transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="aspect-[2.15/1] bg-[#0b0b0f] border-b border-white/10 overflow-hidden">
-                      <img
-                        src={ex.image}
-                        srcSet={getSrcSet(ex.image)}
-                        sizes="(max-width: 768px) 100vw, 400px"
-                        width={dims.width}
-                        height={dims.height}
-                        loading="lazy"
-                        alt={ex.title}
-                        className="w-full h-full object-contain bg-[#0b0b0f]"
-                      />
-                    </div>
-                    <div className="p-5 space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#ff8a98]">{ex.market}</span>
-                        <span className="text-xs font-mono text-zinc-400" dir="ltr">
-                          {ex.domain}
-                        </span>
-                      </div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-white">
-                        {ex.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <div className="px-5 py-3.5 border-t border-white/10 flex items-center justify-between gap-3">
-                    <Link
-                      href={ex.detailPath}
-                      className="text-xs font-bold text-white hover:text-[#ff8a98] inline-flex items-center gap-1 min-h-[40px]"
-                    >
-                      <span>التفاصيل</span>
-                      <ArrowLeft className="w-3.5 h-3.5 text-[#e11d35]" />
-                    </Link>
-                    <a
-                      href={ex.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-bold text-zinc-300 hover:text-white inline-flex items-center gap-1 min-h-[40px]"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>معاينة حية</span>
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <ServiceProjectsShowcase
+        service="ecommerce"
+        title="متاجر إلكترونية نفذناها لعملائنا"
+        description="نماذج حقيقية من المتاجر الإلكترونية التي صممناها ونفذناها لعملائنا في مصر والسعودية."
+      />
 
       {/* 5. Official E-commerce FAQs (All in SSR HTML) */}
       <section className="py-14 sm:py-16 bg-[#f6f6f8] border-b border-black/8">

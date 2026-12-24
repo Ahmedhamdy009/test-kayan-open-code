@@ -4,7 +4,6 @@ import {
   BarChart3,
   CheckCircle2,
   ClipboardCheck,
-  ExternalLink,
   FileSearch,
   FileText,
   Gauge,
@@ -19,9 +18,9 @@ import {
   Wrench,
 } from "lucide-react";
 import { KAYAN_BRAND } from "@/data/kayan-data";
-import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 // Verbatim SEO types from the archived kayanmedia.com/تحسين-محركات-البحث-seo/ page
 const SEO_TYPES = [
@@ -116,37 +115,6 @@ const SEO_STEPS = [
     step: "04",
     title: "متابعة وتقارير شهرية",
     desc: "نتابع الأداء ونحدّث الاستراتيجية باستمرار بناءً على تغييرات السوق والخوارزميات ونرسل تقارير أداء واضحة.",
-  },
-];
-
-// Real projects from the curated portfolio whose documented scope includes SEO
-const SEO_PROJECTS = [
-  {
-    title: "شركة سنود الفندقية",
-    domain: "snoodhotels.sa",
-    market: "السعودية",
-    image: "/images/projects/snoodhotels.webp",
-    liveUrl: "https://www.snoodhotels.sa/",
-    detailPath: "/سابقة أعمالنا/شـركة-سـنود-الفندقية/",
-    scope: "منصة ضيافة وفنادق فاخرة + تهيئة SEO",
-  },
-  {
-    title: "مؤسسة السلطان للخدمات",
-    domain: "albusultan.com",
-    market: "السعودية",
-    image: "/images/wp/kayan-soltan-e53eff3d.webp",
-    liveUrl: "https://albusultan.com/",
-    detailPath: "/سابقة أعمالنا/تصميم-مواقع-انترنت-3/",
-    scope: "موقع مؤسسي متكامل + سيو",
-  },
-  {
-    title: "شركة الشمري للنقليات",
-    domain: "alshammarinakl.com",
-    market: "السعودية",
-    image: "/images/wp/10-fca39ee7.webp",
-    liveUrl: "https://alshammarinakl.com/",
-    detailPath: "/سابقة أعمالنا/شركة-الشمري-للنقليات-2/",
-    scope: "موقع نقليات وشحن + سيو محلي",
   },
 ];
 
@@ -408,86 +376,11 @@ export default function SeoServiceView() {
         </div>
       </section>
 
-      {/* 5. Real Projects with documented SEO scope (Dark Band — Un-cropped object-contain) */}
-      <section className="py-14 sm:py-20 bg-[#0b0b0f] text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-extrabold text-[#ff8a98] flex items-center gap-2 mb-2">
-                <span className="w-8 h-[2px] bg-[#e11d35]" />
-                نماذج حقيقية من أعمالنا
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-white">
-                مشاريع نفذنا لها تهيئة محركات البحث
-              </h2>
-            </div>
-            <Link
-              href="/سابقة-الاعمال/"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-[#ff8a98] min-h-[44px] py-2"
-            >
-              <span>تصفح كل المشاريع</span>
-              <ArrowLeft className="w-4 h-4 text-[#e11d35]" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SEO_PROJECTS.map((ex) => {
-              const dims = getImgDims(ex.image);
-              return (
-                <article
-                  key={ex.domain}
-                  className="rounded-2xl bg-[#111116] border border-white/10 hover:border-[#e11d35]/60 overflow-hidden transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="aspect-[2.15/1] bg-[#0b0b0f] border-b border-white/10 overflow-hidden">
-                      <img
-                        src={ex.image}
-                        srcSet={getSrcSet(ex.image)}
-                        sizes="(max-width: 768px) 100vw, 400px"
-                        width={dims.width}
-                        height={dims.height}
-                        loading="lazy"
-                        alt={ex.title}
-                        className="w-full h-full object-contain bg-[#0b0b0f]"
-                      />
-                    </div>
-                    <div className="p-5 space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#ff8a98]">{ex.market}</span>
-                        <span className="text-xs font-mono text-zinc-400" dir="ltr">
-                          {ex.domain}
-                        </span>
-                      </div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-white">
-                        {ex.title}
-                      </h3>
-                      <p className="text-xs text-zinc-400 leading-relaxed">{ex.scope}</p>
-                    </div>
-                  </div>
-                  <div className="px-5 py-3.5 border-t border-white/10 flex items-center justify-between gap-3">
-                    <Link
-                      href={ex.detailPath}
-                      className="text-xs font-bold text-white hover:text-[#ff8a98] inline-flex items-center gap-1 min-h-[40px]"
-                    >
-                      <span>التفاصيل</span>
-                      <ArrowLeft className="w-3.5 h-3.5 text-[#e11d35]" />
-                    </Link>
-                    <a
-                      href={ex.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-bold text-zinc-300 hover:text-white inline-flex items-center gap-1 min-h-[40px]"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>معاينة حية</span>
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <ServiceProjectsShowcase
+        service="seo"
+        title="مشاريع نفذنا لها تهيئة محركات البحث"
+        description="نماذج حقيقية من مشاريع كيان ميديا التي شملت تهيئة محركات البحث ضمن نطاق تنفيذها."
+      />
 
       {/* 6. Verified SEO FAQs (All in SSR HTML) */}
       <section className="py-14 sm:py-16 bg-[#f6f6f8] border-b border-black/8">

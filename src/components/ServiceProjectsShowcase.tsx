@@ -34,10 +34,12 @@ export default function ServiceProjectsShowcase({
   description?: string;
 }) {
   const projects = (SERVICE_PROJECTS[service] || [])
-    .map((path) => {
-      const media = MEDIA.find((m) => m.path === path);
+    .map((ref) => {
+      const projectPath = typeof ref === "string" ? ref : ref.path;
+      const media = MEDIA.find((m) => m.path === projectPath);
       if (!media) return null;
-      return { ...media, ...(DETAILS[path] || {}) };
+      const title = typeof ref === "string" ? media.title : ref.title || media.title;
+      return { ...media, ...(DETAILS[projectPath] || {}), title };
     })
     .filter(Boolean) as (PortfolioMediaItem & PortfolioDetailItem)[];
 

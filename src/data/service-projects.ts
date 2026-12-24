@@ -1,12 +1,37 @@
 // Verified real portfolio projects linked from each service page (paths match portfolio-media.json exactly)
+export type ServiceProjectRef = string | { path: string; title?: string };
 export type ServiceProjectKey =
+  | "web-design"
+  | "ecommerce"
+  | "seo"
+  | "intro-sites"
   | "mobile-apps"
   | "marketing"
   | "branding"
   | "erp-crm"
   | "hosting-support";
 
-export const SERVICE_PROJECTS: Record<ServiceProjectKey, string[]> = {
+export const SERVICE_PROJECTS: Record<ServiceProjectKey, ServiceProjectRef[]> = {
+  "web-design": [
+    { path: "سابقة أعمالنا/شـركة-سـنود-الفندقية", title: "شركة سنود الفندقية" },
+    { path: "سابقة أعمالنا/مؤسسة-تفاصيل-المعمار-الحديث" },
+    { path: "سابقة أعمالنا/i-p-s-petroleum-services", title: "آي بي إس للخدمات البترولية" },
+  ],
+  ecommerce: [
+    { path: "سابقة أعمالنا/مؤسسة-المشكاة-للنجف-والفيرفورجيه" },
+    { path: "سابقة أعمالنا/المتخصصون-للمفاتيح" },
+    { path: "سابقة أعمالنا/متجر-dr-phi", title: "متجر دكتور فاي — Dr. Phi" },
+  ],
+  seo: [
+    { path: "سابقة أعمالنا/شـركة-سـنود-الفندقية", title: "شركة سنود الفندقية" },
+    { path: "سابقة أعمالنا/تصميم-مواقع-انترنت-3", title: "مؤسسة السلطان للخدمات" },
+    { path: "سابقة أعمالنا/شركة-الشمري-للنقليات-2", title: "شركة الشمري للنقليات" },
+  ],
+  "intro-sites": [
+    { path: "سابقة أعمالنا/شـركة-سـنود-الفندقية", title: "شركة سنود الفندقية" },
+    { path: "سابقة أعمالنا/مؤسسة-تفاصيل-المعمار-الحديث" },
+    { path: "سابقة أعمالنا/i-p-s-petroleum-services", title: "آي بي إس للخدمات البترولية" },
+  ],
   "mobile-apps": [
     "سابقة أعمالنا/برمجه-موقع-وتطبيق-فندق-إنفيل-المملك",
     "سابقة أعمالنا/ان-مصر-دوت-كوم",

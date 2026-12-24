@@ -22,6 +22,11 @@ type PageKind =
   | "web-design-egypt"
   | "preserved-page";
 
+// Explicit H1 overrides where the archived WordPress page title is shorter than the approved service H1.
+const H1_TITLE_OVERRIDES: Record<string, string> = {
+  "التسويق-الالكتروني-2": "خدمات التسويق الإلكتروني وإدارة الحملات",
+};
+
 // Pages removed from the build until real company content is supplied (fake demo team page)
 const REMOVED_PAGES = new Set(["فريق-العمل"]);
 
@@ -124,7 +129,7 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     matchedService: KAYAN_SERVICES.find((s) => s.id === "branding"),
   },
   "أنظمة-erp-و-crm": {
-    title: "أنظمة ERP و CRM لإدارة الأعمال",
+    title: "أنظمة ERP و CRM مخصصة لإدارة أعمالك",
     pageKind: "service",
     matchedService: KAYAN_SERVICES.find((s) => s.id === "erp-crm"),
   },
@@ -134,7 +139,7 @@ const CORE_ROUTE_MAP: Record<string, RouteMeta> = {
     matchedService: KAYAN_SERVICES.find((s) => s.id === "hosting-support"),
   },
   "سابقة-الاعمال": {
-    title: "سابقة أعمال كيان ميديا",
+    title: "سابقة أعمالنا",
     pageKind: "portfolio-hub",
   },
   "أعمالنا": {
@@ -306,7 +311,7 @@ export default async function DynamicSlugPage({
     <InternalPageView
       slugPath={slugPath}
       pageKind={route.pageKind}
-      title={wpEntry?.title || route.title}
+      title={H1_TITLE_OVERRIDES[slugPath] || wpEntry?.title || route.title}
       matchedService={route.matchedService}
       wpHtml={wpEntry?.html}
       wpExcerpt={wpEntry?.excerpt}

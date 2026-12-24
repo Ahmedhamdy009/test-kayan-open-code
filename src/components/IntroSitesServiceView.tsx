@@ -14,6 +14,7 @@ import { KAYAN_BRAND, METHODOLOGY_STEPS } from "@/data/kayan-data";
 import { getImgDims, getSrcSet } from "@/data/image-dims";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import ServicesFaqAccordion, { FaqEntry } from "@/components/ServicesFaqAccordion";
+import ServiceProjectsShowcase from "@/components/ServiceProjectsShowcase";
 
 const INTRO_FEATURES = [
   {
@@ -66,27 +67,6 @@ const INTRO_SCOPE = [
   "مدونة أو قسم أخبار اختيارياً لإثراء المحتوى والسيو",
   "ربط الدومين والاستضافة وشهادة SSL",
   "رفع الموقع على خرائط جوجل وربطه بأدوات القياس",
-];
-
-const INTRO_PROJECTS = [
-  {
-    title: "شركة سنود الفندقية",
-    domain: "snoodhotels.sa",
-    image: "/images/projects/snoodhotels.webp",
-    detailPath: "/سابقة أعمالنا/شـركة-سـنود-الفندقية/",
-  },
-  {
-    title: "مؤسسة تفاصيل المعمار الحديث",
-    domain: "tfasilalmeamar.com",
-    image: "/images/projects/tfasil.webp",
-    detailPath: "/سابقة أعمالنا/مؤسسة-تفاصيل-المعمار-الحديث/",
-  },
-  {
-    title: "آي بي إس للخدمات البترولية",
-    domain: "ips-eg.org",
-    image: "/images/projects/ips-eg.webp",
-    detailPath: "/سابقة أعمالنا/i-p-s-petroleum-services/",
-  },
 ];
 
 export const INTRO_FAQS: FaqEntry[] = [
@@ -260,62 +240,11 @@ export default function IntroSitesServiceView() {
         </div>
       </section>
 
-      {/* 4. Projects */}
-      <section className="py-14 sm:py-20 bg-[#f6f6f8] border-b border-black/8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-extrabold text-[#b51226] flex items-center gap-2">
-                <span className="w-8 h-[2px] bg-[#b51226]" />
-                نماذج من أعمالنا
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#070708]">
-                مواقع تعريفية ومؤسسية نفذناها لعملائنا
-              </h2>
-            </div>
-            <Link
-              href="/سابقة-الاعمال/"
-              className="inline-flex items-center gap-2 text-sm font-extrabold text-[#070708] hover:text-[#e11d35] transition-colors"
-            >
-              تصفح سابقة الأعمال
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {INTRO_PROJECTS.map((proj) => {
-              const dims = getImgDims(proj.image);
-              return (
-                <Link
-                  key={proj.detailPath}
-                  href={proj.detailPath}
-                  className="group rounded-2xl bg-white border border-black/10 hover:border-[#e11d35] overflow-hidden transition-colors flex flex-col"
-                >
-                  <div className="aspect-[16/10] bg-[#0b0b0f] overflow-hidden border-b border-black/10">
-                    <img
-                      src={proj.image}
-                      srcSet={getSrcSet(proj.image)}
-                      sizes="(max-width: 768px) 100vw, 400px"
-                      width={dims.width}
-                      height={dims.height}
-                      alt={`نموذج موقع تعريفي — ${proj.title}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-contain bg-[#0b0b0f] group-hover:scale-[1.02] transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-5 space-y-1">
-                    <p className="font-extrabold text-[#070708] text-sm sm:text-base">{proj.title}</p>
-                    <p dir="ltr" className="text-xs font-mono text-zinc-500 text-right">
-                      {proj.domain}
-                    </p>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <ServiceProjectsShowcase
+        service="intro-sites"
+        title="مواقع تعريفية ومؤسسية نفذناها لعملائنا"
+        description="نماذج حقيقية من المواقع التعريفية والمؤسسية التي صممناها ونفذناها لعملائنا في مصر والسعودية."
+      />
 
       {/* 5. Process */}
       <section className="py-14 sm:py-20 bg-white border-b border-black/8">
